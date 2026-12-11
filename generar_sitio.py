@@ -35,6 +35,9 @@ IDIOMA_DEFECTO = "es"      # el que vive en la raíz del sitio
 
 # Secciones que aún no existen: se generan como "Próximamente".
 # Cuando construyas una de verdad, quítala de esta lista y crea su plantilla.
+
+CARPETA_HTML = "Dr_STONE_FanWEB"
+
 SECCIONES_PROXIMAMENTE = {
     "personajes": "Personajes/home_personajes.html",
     "ciencia": "Ciencia/home_ciencia.html",
@@ -189,13 +192,15 @@ def recortar(texto: str, largo: int = 158) -> str:
 # region 3. RUTAS Y RENDERIZADO
 
 def ruta_salida(lang: str, ruta: str) -> Path:
-    base = RAIZ if lang == IDIOMA_DEFECTO else RAIZ / lang
+    base = RAIZ / CARPETA_HTML 
+    if lang != IDIOMA_DEFECTO: 
+        base = base / lang
     return base / ruta
 
 
 def url_publica(lang: str, ruta: str) -> str:
     prefijo = "" if lang == IDIOMA_DEFECTO else f"{lang}/"
-    return f"{SITE_URL}/{prefijo}{ruta}"
+    return f"{SITE_URL}/{CARPETA_HTML}/{prefijo}{ruta}"
 
 
 def url_enlace(enlaces: dict, clave: str, lang: str) -> str:
@@ -233,7 +238,7 @@ GENERADOS: list[Path] = []
 def renderizar(lang, ruta, plantilla, textos, pagina, json_ld=None, **extra):
     t = textos[lang]
     profundidad = ruta.count("/")
-    raiz = "../" * (profundidad + (0 if lang == IDIOMA_DEFECTO else 1))
+    raiz = "../" * (profundidad + 1 + (0 if lang == IDIOMA_DEFECTO else 1))
     inicio = "../" * profundidad
     destino = ruta_salida(lang, ruta)
 
@@ -480,9 +485,10 @@ def escribir_extras():
         return
     urls = []
     for lang in IDIOMAS:
+        base_lang = (RAIZ / CARPETA_HTML) if lang == IDIOMA_DEFECTO else (RAIZ / CARPETA_HTML / lang)
         for destino in GENERADOS:
             try:
-                rel = destino.relative_to(RAIZ if lang == IDIOMA_DEFECTO else RAIZ / lang)
+                rel = destino.relative_to(base_lang)
             except ValueError:
                 continue
             if lang == IDIOMA_DEFECTO and rel.parts and rel.parts[0] in IDIOMAS and rel.parts[0] != IDIOMA_DEFECTO:
