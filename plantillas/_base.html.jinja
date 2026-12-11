@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme-mode="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pagina.titulo }}</title>
+  <meta name="description" content="{{ pagina.descripcion }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#EFECE1">
+
+  {# Tema inicial: se resuelve ANTES del primer pintado (evita FOUC). Respeta
+     la elección guardada y, si no hay, prefers-color-scheme. Migra la clave
+     antigua "dr-stone-tema". Ver también assets/js/site.js. #}
+  <script>
+    (function () {
+      var r = document.documentElement, modo = "system";
+      try {
+        var s = localStorage.getItem("dr-stone-theme");
+        if (!s) {
+          var viejo = localStorage.getItem("dr-stone-tema");
+          s = viejo === "claro" ? "light" : viejo === "oscuro" ? "dark" : null;
+        }
+        if (s === "light" || s === "dark" || s === "system") modo = s;
+      } catch (e) {}
+      var oscuro = modo === "dark" || (modo === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      r.setAttribute("data-theme-mode", modo);
+      r.setAttribute("data-theme", oscuro ? "dark" : "light");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", oscuro ? "#111613" : "#EFECE1");
+    })();
+  </script>
+
+  {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+  {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.codigo }}" href="{{ alt.url }}">
+  {% endfor %}
+  <link rel="icon" href="{{ raiz }}assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:site_name" content="{{ t.sitio.nombre }}">
+  <meta property="og:type" content="{{ pagina.og_tipo or 'website' }}">
+  <meta property="og:title" content="{{ pagina.titulo }}">
+  <meta property="og:description" content="{{ pagina.descripcion }}">
+  <meta property="og:locale" content="{{ t._meta.locale_og }}">
+  {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+  {% if og_imagen %}<meta property="og:image" content="{{ og_imagen }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ og_imagen }}">{% else %}<meta name="twitter:card" content="summary">{% endif %}
+
+  <link rel="preload" href="{{ raiz }}assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ raiz }}assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ raiz }}assets/css/theme.css">
+  <link rel="stylesheet" href="{{ raiz }}assets/css/main.css">
+  {% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+</head>
+<body data-base="{{ raiz }}" data-seccion="{{ pagina.seccion or '' }}">
+  <a class="saltar-contenido" href="#contenido">{{ t.comun.saltar }}</a>
+
+  {% include "_header.html.jinja" %}
+
+  <main id="contenido">
+{% block main %}{% endblock %}
+  </main>
+
+  {% include "_footer.html.jinja" %}
+
+{% block scripts %}{% endblock %}
+  <script src="{{ raiz }}assets/js/site.js" defer></script>
+</body>
+</html>

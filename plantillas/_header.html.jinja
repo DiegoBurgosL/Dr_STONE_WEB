@@ -1,0 +1,37 @@
+  <header class="sitio-header">
+    <div class="contenedor nav-barra">
+      <a class="nav-marca" href="{{ inicio }}index.html">
+        <span class="simbolo" aria-hidden="true">DCST</span>
+        <span>Dr. STONE</span>
+      </a>
+
+      <nav id="nav-principal" aria-label="{{ t.nav.aria }}">
+        <ul class="nav-enlaces">
+          {% for item in nav %}
+          <li><a href="{{ item.href }}"{% if item.actual %} aria-current="page"{% endif %}>{{ item.texto }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <div class="nav-acciones">
+        <div class="selector-idioma" role="group" aria-label="{{ t.idioma.grupo }}">
+          {% for i in idiomas %}
+          <a href="{{ i.href }}" lang="{{ i.codigo }}" hreflang="{{ i.codigo }}" aria-label="{{ i.nombre }}"{% if i.actual %} aria-current="true"{% endif %}>{{ i.etiqueta }}</a>
+          {% endfor %}
+        </div>
+
+        <div class="selector-tema" role="group" aria-label="{{ t.tema.grupo }}">
+          <button type="button" data-theme-option="system" aria-pressed="true" title="{{ t.tema.sistema_desc }}">{{ t.tema.sistema }}</button>
+          <button type="button" data-theme-option="light" aria-pressed="false" title="{{ t.tema.claro_desc }}">{{ t.tema.claro }}</button>
+          <button type="button" data-theme-option="dark" aria-pressed="false" title="{{ t.tema.oscuro_desc }}">{{ t.tema.oscuro }}</button>
+        </div>
+
+        <button class="nav-toggle-movil" id="nav-toggle-movil" type="button"
+                aria-expanded="false" aria-controls="nav-principal"
+                aria-label="{{ t.nav.abrir_menu }}"
+                data-etiqueta-abrir="{{ t.nav.abrir_menu }}" data-etiqueta-cerrar="{{ t.nav.cerrar_menu }}">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .f{fill:#2D6A4F}.a{fill:#D97706}
+    @media (prefers-color-scheme:dark){.f{fill:#3B8262}.a{fill:#F59E0B}}
+  </style>
+  <rect class="f" width="64" height="64" rx="14"/>
+  <path class="a" d="M32 12l17 10v20L32 52 15 42V22z"/>
+  <path fill="#1C1F1D" d="M27 27h10v3H27zm0 6h10v3H27z"/>
+</svg>

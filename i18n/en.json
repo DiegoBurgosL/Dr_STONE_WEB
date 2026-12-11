@@ -1,0 +1,443 @@
+{
+  "_meta": {
+    "codigo": "en",
+    "nombre_nativo": "English",
+    "etiqueta_corta": "EN",
+    "locale_og": "en_US",
+    "meses": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "formato_fecha": "{mes} {dia}, {anio}"
+  },
+  "sitio": {
+    "nombre": "Dr. STONE Wiki",
+    "lema": "Fan encyclopedia",
+    "descripcion": "Fan wiki about Dr. STONE: anime, manga, characters, the real science behind the series and more."
+  },
+  "comun": {
+    "saltar": "Skip to content",
+    "pendiente": "To be completed",
+    "titulo_pendiente": "Title to be confirmed",
+    "fecha_pendiente": "Date to be confirmed",
+    "nueva_pestana": "(opens in a new tab)",
+    "episodios_n": "{n} episodes",
+    "episodio_1": "1 episode"
+  },
+  "nav": {
+    "aria": "Main navigation",
+    "anime": "Anime",
+    "manga": "Manga",
+    "personajes": "Characters",
+    "ciencia": "Science",
+    "calificaciones": "Ratings",
+    "timeline": "Timeline",
+    "abrir_menu": "Open menu",
+    "cerrar_menu": "Close menu"
+  },
+  "tema": {
+    "grupo": "Color theme",
+    "sistema": "Auto",
+    "claro": "Light",
+    "oscuro": "Dark",
+    "sistema_desc": "Use the system theme",
+    "claro_desc": "Light theme",
+    "oscuro_desc": "Dark theme"
+  },
+  "idioma": {
+    "grupo": "Language",
+    "cambiar_a": "Switch to {idioma}"
+  },
+  "inicio": {
+    "titulo": "Dr. STONE — Fan encyclopedia",
+    "eyebrow": "10 billion % science",
+    "h1_antes": "The encyclopedia of the ",
+    "h1_resalte": "Kingdom of Science",
+    "intro": "Everything about Dr. STONE: episodes and manga arcs catalogued in detail, the real science behind each of Senku's inventions and a timeline of the post-petrification world.",
+    "cta_anime": "Explore the anime",
+    "cta_manga": "Explore the manga",
+    "stat_episodios": "Episodes",
+    "stat_personajes": "Characters",
+    "stat_temporadas": "Seasons",
+    "stat_capitulos": "Manga chapters",
+    "explora_titulo": "Explore the Kingdom of Science",
+    "explora_sub": "Every section catalogued as an element of its own, Senku style.",
+    "tarjetas": {
+      "anime": {
+        "simbolo": "Ani",
+        "desc": "Seasons and episodes with original title, romaji and synopsis."
+      },
+      "personajes": {
+        "simbolo": "Chars",
+        "desc": "Full profiles, abilities and relationships of the Kingdom of Science."
+      },
+      "manga": {
+        "simbolo": "Manga",
+        "desc": "Story arcs, chapters and volumes in detail."
+      },
+      "calificaciones": {
+        "simbolo": "Ratings",
+        "desc": "IMDb ratings per episode and per season."
+      },
+      "ciencia": {
+        "simbolo": "Sci",
+        "desc": "Senku's inventions explained with real science."
+      },
+      "timeline": {
+        "simbolo": "Tl",
+        "desc": "The events of the Dr. STONE world, year by year."
+      }
+    },
+    "enlaces_titulo": "Official links",
+    "enlaces_todos": "See all",
+    "enlaces_oficiales": [
+      {
+        "enlace": "inagaki",
+        "texto": "Riichiro Inagaki"
+      },
+      {
+        "enlace": "boichi",
+        "texto": "Boichi"
+      },
+      {
+        "enlace": "anime_web",
+        "texto": "Official site"
+      },
+      {
+        "enlace": "mangaplus_en",
+        "texto": "MANGA Plus"
+      },
+      {
+        "enlace": "anime_x_jp",
+        "texto": "Anime on X"
+      },
+      {
+        "enlace": "crunchyroll",
+        "texto": "Crunchyroll"
+      }
+    ]
+  },
+  "anime": {
+    "titulo": "Anime — Dr. STONE Wiki",
+    "eyebrow": "Anime",
+    "h1": "Seasons",
+    "descripcion": "The seasons of Dr. STONE with their full episode lists: original title, romaji, synopsis and air date.",
+    "poster_alt": "Official artwork of {nombre} ({i} of {n})"
+  },
+  "temporada": {
+    "volver": "← Anime",
+    "titulo": "Season {numero} — {nombre}",
+    "titulo_sin_nombre": "Season {numero}",
+    "meta": "{episodios} · {fechas}",
+    "imdb": "IMDb {nota}/10",
+    "nombre_pendiente": "Name to be confirmed"
+  },
+  "episodio": {
+    "volver": "← Season {numero}",
+    "etiqueta": "Episode {n} · #{absoluto} overall",
+    "ep_corto": "EP {n}",
+    "imagen_alt": "Title card of episode {n}",
+    "alt_pendiente": "Japanese title / romaji: to be completed",
+    "fecha": "Air date",
+    "director": "Director",
+    "guionista": "Writer",
+    "capitulos": "Manga chapters",
+    "imdb": "IMDb",
+    "sin_sinopsis": "Synopsis to be completed",
+    "sinopsis_sin_traduccion": "Synopsis currently available in Spanish only",
+    "nav_aria": "Episode navigation",
+    "ep_largo": "Ep. {n}: {titulo}",
+    "desc_base": "{titulo} — Episode {n} of Dr. STONE, season {temporada}."
+  },
+  "manga": {
+    "titulo": "Manga — Dr. STONE Wiki",
+    "eyebrow": "Manga",
+    "h1": "Dr. STONE",
+    "autores": "Story: {historia} · Art: {arte} · {editorial} ({revista})",
+    "descripcion": "General information, story arcs, chapters and volumes of the Dr. STONE manga.",
+    "stat_capitulos": "Chapters",
+    "stat_volumenes": "Volumes",
+    "stat_arcos": "Arcs",
+    "stat_publicacion": "Published",
+    "explora": "Explore the manga",
+    "tarjetas": {
+      "arcos": {
+        "simbolo": "Arcs",
+        "nombre": "Story arcs",
+        "desc": "The {n} arcs of the story, with synopsis and key events."
+      },
+      "capitulos": {
+        "simbolo": "Chapters",
+        "nombre": "Chapters (1–{n})",
+        "desc": "Full index, grouped by volume and matched to its arc."
+      },
+      "volumenes": {
+        "simbolo": "Vol",
+        "nombre": "Volumes",
+        "desc": "The {n} collected volumes, with original title and release date."
+      }
+    },
+    "arcos": {
+      "titulo": "Story arcs — Dr. STONE Wiki",
+      "h1": "Story arcs",
+      "sub": "Loading arcs…",
+      "descripcion": "Story arcs of the Dr. STONE manga with synopsis and key events."
+    },
+    "capitulos": {
+      "titulo": "Chapters — Dr. STONE Wiki",
+      "h1": "Chapters",
+      "sub": "Chapter index. Group it by volume or by arc and sort it however you prefer.",
+      "descripcion": "Index of the Dr. STONE manga chapters grouped by volume."
+    },
+    "volumenes": {
+      "titulo": "Volumes — Dr. STONE Wiki",
+      "h1": "Volumes",
+      "sub": "Loading volumes…",
+      "descripcion": "Collected volumes of the Dr. STONE manga with title and release date."
+    },
+    "volver": "← Manga",
+    "cargando": "Loading…",
+    "sin_js": "This page needs JavaScript to show the list.",
+    "modal_cerrar": "Close dialog",
+    "js": {
+      "error_carga": "The manga data could not be loaded.",
+      "solo_es": "Text available in Spanish only",
+      "arcos": {
+        "subtitulo": "{arcos} arcs, {capitulos} chapters in total",
+        "caps": "Ch. {ini}–{fin} ({n})",
+        "sin_sinopsis": "Synopsis to be completed.",
+        "info_incompleta": "Incomplete info",
+        "modal_etiqueta": "Arc {orden} of {total}",
+        "alt_pendiente": "Japanese name / romaji: to be completed",
+        "capitulos": "Chapters",
+        "volumenes": "Volumes",
+        "eventos": "Key events"
+      },
+      "volumenes": {
+        "subtitulo": "{n} collected volumes",
+        "tarjeta": "Vol. {n}",
+        "alt_portada": "Cover of volume {n}",
+        "modal_etiqueta": "Volume {n} of {total}",
+        "capitulos": "Chapters",
+        "publicacion": "Release (JP)",
+        "arcos": "Arcs",
+        "rango_inconsistente": "Inconsistent range",
+        "rango_aviso": "This volume's chapter range does not match numero_capitulos."
+      },
+      "capitulos": {
+        "modal_etiqueta": "Chapter",
+        "modal_titulo": "Chapter {n}",
+        "arco": "Arc",
+        "volumen": "Volume",
+        "vol_texto": "Vol. {n} — {titulo}",
+        "grupo_vol": "Vol. {n}",
+        "grupo_arco": "Arc {n}",
+        "vols": "Vols. {vols}",
+        "arco_rango": "Ch. {ini}–{fin}",
+        "todos": "All chapters",
+        "agrupar": "Group by",
+        "orden": "Order",
+        "por_volumen": "Volume",
+        "por_arco": "Arc",
+        "sin_agrupar": "Ungrouped",
+        "asc": "Ascending",
+        "desc": "Descending",
+        "estado": "Showing {n} chapters · {agrupar} · {orden}",
+        "estado_volumen": "grouped by volume",
+        "estado_arco": "grouped by arc",
+        "estado_ninguno": "ungrouped",
+        "estado_asc": "lowest to highest",
+        "estado_desc": "highest to lowest"
+      }
+    }
+  },
+  "proximamente": {
+    "titulo": "Coming soon",
+    "texto": "We are working on this section. In the meantime, you can explore the anime and the manga.",
+    "volver": "Back to home",
+    "secciones": {
+      "personajes": {
+        "simbolo": "Chars",
+        "h1": "Characters",
+        "descripcion": "Dr. STONE character profiles (coming soon)."
+      },
+      "ciencia": {
+        "simbolo": "Sci",
+        "h1": "Science",
+        "descripcion": "The real science behind Senku's inventions (coming soon)."
+      },
+      "calificaciones": {
+        "simbolo": "Ratings",
+        "h1": "Ratings",
+        "descripcion": "IMDb ratings per episode and season (coming soon)."
+      },
+      "timeline": {
+        "simbolo": "Tl",
+        "h1": "Timeline",
+        "descripcion": "Timeline of the Dr. STONE world (coming soon)."
+      }
+    }
+  },
+  "footer": {
+    "titulo": "Credits and official links",
+    "intro": "Dr. STONE is a work by Riichiro Inagaki and Boichi. If you enjoy it, support it through its official channels.",
+    "columnas": {
+      "creadores": {
+        "titulo": "Creators and publisher",
+        "items": [
+          {
+            "enlace": "inagaki",
+            "texto": "Riichiro Inagaki",
+            "rol": "Story · X (Twitter)"
+          },
+          {
+            "enlace": "boichi",
+            "texto": "Boichi",
+            "rol": "Art · X (Twitter)"
+          },
+          {
+            "enlace": "manga_x",
+            "texto": "Dr. STONE (manga)",
+            "rol": "Official X account · Shueisha"
+          }
+        ]
+      },
+      "anime": {
+        "titulo": "Official anime",
+        "items": [
+          {
+            "enlace": "anime_web",
+            "texto": "Official anime website",
+            "rol": "dr-stone.jp (Japanese)"
+          },
+          {
+            "enlace": "anime_x_jp",
+            "texto": "Official anime X (JP)",
+            "rol": "@STONE_anime_off"
+          },
+          {
+            "enlace": "anime_x_es",
+            "texto": "Official anime X (ES)",
+            "rol": "@DrStone_ES"
+          },
+          {
+            "enlace": "tiktok",
+            "texto": "TikTok",
+            "rol": "@stone_anime_off"
+          },
+          {
+            "enlace": "tms",
+            "texto": "TMS Entertainment",
+            "rol": "Animation studio"
+          },
+          {
+            "enlace": "toho_youtube",
+            "texto": "TOHO animation",
+            "rol": "Official YouTube channel"
+          },
+          {
+            "enlace": "playlist",
+            "texto": "Official Dr. STONE playlist",
+            "rol": "YouTube"
+          }
+        ]
+      },
+      "manga": {
+        "titulo": "Read the manga legally",
+        "items": [
+          {
+            "enlace": "mangaplus_es",
+            "texto": "MANGA Plus (Spanish)",
+            "rol": "Official reading by Shueisha"
+          },
+          {
+            "enlace": "mangaplus_en",
+            "texto": "MANGA Plus (English)",
+            "rol": "Official reading by Shueisha"
+          },
+          {
+            "enlace": "mangaplus_reboot",
+            "texto": "Dr. STONE Reboot: Byakuya",
+            "rol": "Spin-off on MANGA Plus"
+          }
+        ]
+      },
+      "streaming": {
+        "titulo": "Watch the anime legally",
+        "nota": "Availability may vary depending on your country or region.",
+        "items": [
+          {
+            "enlace": "crunchyroll",
+            "texto": "Crunchyroll",
+            "rol": "Global / LATAM / ES"
+          },
+          {
+            "enlace": "netflix",
+            "texto": "Netflix",
+            "rol": "US / ES / Europe / Asia"
+          },
+          {
+            "enlace": "prime",
+            "texto": "Amazon Prime Video",
+            "rol": "Global · Crunchyroll channel"
+          },
+          {
+            "enlace": "hulu",
+            "texto": "Hulu",
+            "rol": "US"
+          },
+          {
+            "enlace": "disney",
+            "texto": "Disney+",
+            "rol": "US / JP"
+          },
+          {
+            "enlace": "apple",
+            "texto": "Apple TV",
+            "rol": "Digital purchase · US"
+          }
+        ]
+      },
+      "bases": {
+        "titulo": "Databases",
+        "items": [
+          {
+            "enlace": "mal",
+            "texto": "MyAnimeList",
+            "rol": "Anime page"
+          },
+          {
+            "enlace": "anilist",
+            "texto": "AniList",
+            "rol": "Anime page"
+          },
+          {
+            "enlace": "imdb",
+            "texto": "IMDb",
+            "rol": "Series page"
+          }
+        ]
+      }
+    },
+    "legal_titulo": "Legal notice",
+    "legal_copy": "© Kome Studio, Boichi/SHUEISHA, Dr.STONE Project. Non-profit project made by fans.",
+    "legal": [
+      "This website is not affiliated with, sponsored by or endorsed by Riichiro Inagaki, Boichi, Shueisha, TMS Entertainment, Crunchyroll, Netflix or any other rights holder.",
+      "Dr. STONE, its characters, names, images and trademarks belong to their respective owners. Material is shown for informational and review purposes.",
+      "Ratings and entries from IMDb, MyAnimeList and AniList belong to their owners and are cited for reference only. Links to third-party services open in a new tab and imply no affiliation."
+    ],
+    "contacto": "If you are a rights holder and want any content removed, write to {contacto}.",
+    "base": "Fan project · non-profit",
+    "lema": "Made with 10 billion % science."
+  }
+}

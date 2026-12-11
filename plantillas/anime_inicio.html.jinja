@@ -1,0 +1,32 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="seccion seccion-inicio">
+      <div class="contenedor">
+        <p class="hero-eyebrow">{{ t.anime.eyebrow }}</p>
+        <h1 class="titulo-pagina">{{ t.anime.h1 }}</h1>
+        <p class="seccion-subtitulo">{{ t.anime.descripcion }}</p>
+
+        <div class="grilla-temporadas">
+          {% for s in temporadas %}
+          <a class="tarjeta-temporada" href="{{ s.archivo }}">
+            {% if s.posters %}
+            <div class="carrusel-posters">
+              {% for p in s.posters %}
+              <img src="{{ p.src | src(raiz) }}" width="{{ p.ancho }}" height="{{ p.alto }}" decoding="async"
+                   {% if loop.first %}alt="{{ t.anime.poster_alt.format(nombre=s.nombre, i=1, n=s.posters|length) }}"{% else %}alt="" loading="lazy"{% endif %}>
+              {% endfor %}
+            </div>
+            {% endif %}
+            <div class="franja"></div>
+            <div class="cuerpo">
+              <span class="numero">{{ t.temporada.titulo_sin_nombre.format(numero=s.numero) }}</span>
+              <h2>{{ s.nombre or t.temporada.nombre_pendiente }}</h2>
+              {% if s.sinopsis %}<p{% if s.sinopsis_lang != lang %} lang="{{ s.sinopsis_lang }}"{% endif %}>{{ s.sinopsis }}</p>{% endif %}
+              <div class="meta"><span>{{ s.episodios_texto }}</span><span>{{ s.fechas }}</span></div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

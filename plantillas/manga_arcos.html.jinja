@@ -1,0 +1,20 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="seccion seccion-inicio">
+      <div class="contenedor">
+        <p class="hero-eyebrow"><a href="home_manga.html">{{ t.manga.volver }}</a></p>
+        <h1 class="titulo-pagina">{{ t.manga.arcos.h1 }}</h1>
+        <p class="seccion-subtitulo" id="subtitulo-arcos">{{ t.manga.arcos.sub }}</p>
+        <div class="lista-arcos" id="lista-arcos"><p class="estado-carga">{{ t.manga.cargando }}</p></div>
+        <noscript><p class="estado-error">{{ t.manga.sin_js }}</p></noscript>
+      </div>
+    </section>
+{% include "_modal.html.jinja" %}
+{% endblock %}
+{% block scripts %}
+  <script type="application/json" id="i18n-manga">{{ i18n_manga_json | safe }}</script>
+  
+  <script src="{{ raiz }}assets/js/data-loader.js"></script>
+  <script src="{{ raiz }}assets/js/manga-common.js"></script>
+  <script src="{{ raiz }}assets/js/manga-arcos.js"></script>
+{% endblock %}

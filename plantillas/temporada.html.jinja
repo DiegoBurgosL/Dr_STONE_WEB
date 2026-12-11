@@ -1,0 +1,25 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="seccion seccion-inicio">
+      <div class="contenedor">
+        <p class="hero-eyebrow"><a href="home_seasons.html">{{ t.temporada.volver }}</a></p>
+        <h1 class="titulo-pagina">{{ titulo_h1 }}</h1>
+        <p class="seccion-subtitulo">{{ meta_texto }}</p>
+
+        <div class="grilla-episodios">
+          {% for ep in episodios %}
+          <a class="tarjeta-episodio" href="episodios/{{ ep.id }}.html">
+            <div class="miniatura-episodio">
+              <span class="placeholder-num" aria-hidden="true">{{ "%02d"|format(ep.numero_episodio) }}</span>
+              {% if ep.imagen_existe %}<img src="{{ ep.imagen | src(raiz) }}" width="{{ ep.imagen_ancho }}" height="{{ ep.imagen_alto }}" alt="" loading="lazy" decoding="async">{% endif %}
+            </div>
+            <span class="num-ep">{{ t.episodio.ep_corto.format(n="%02d"|format(ep.numero_episodio)) }}</span>
+            <h2>{{ ep.titulo_mostrar }}</h2>
+            <span class="fecha">{{ ep.fecha_texto }}</span>
+            {% if ep.imdb_rating %}<span class="dato nota">★ {{ ep.imdb_rating }}</span>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

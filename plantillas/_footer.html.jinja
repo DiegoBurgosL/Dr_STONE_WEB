@@ -1,0 +1,39 @@
+  <footer class="sitio-footer" id="creditos">
+    <div class="contenedor">
+      <div class="footer-cabecera">
+        <h2>{{ t.footer.titulo }}</h2>
+        <p>{{ t.footer.intro }}</p>
+      </div>
+
+      <div class="footer-columnas">
+        {% for clave, columna in t.footer.columnas.items() %}
+        <section class="footer-columna" aria-labelledby="footer-{{ clave }}">
+          <h3 id="footer-{{ clave }}">{{ columna.titulo }}</h3>
+          {% if columna.nota %}<p class="nota-disponibilidad">{{ columna.nota }}</p>{% endif %}
+          <ul>
+            {% for item in columna['items'] %}
+            <li>
+              {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.texto }}<span class="solo-lectores"> {{ t.comun.nueva_pestana }}</span></a>
+              {% else %}{{ item.texto }}{% endif %}
+              {% if item.rol %}<span class="rol">{{ item.rol }}</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+
+      <section class="aviso-legal" aria-labelledby="legal-titulo">
+        <h3 id="legal-titulo">{{ t.footer.legal_titulo }}</h3>
+        <p class="legal-copy">{{ t.footer.legal_copy }}</p>
+        {% for parrafo in t.footer.legal %}<p>{{ parrafo }}</p>
+        {% endfor %}
+        {% if contacto %}<p>{{ t.footer.contacto.format(contacto=contacto) }}</p>{% endif %}
+      </section>
+
+      <div class="footer-base">
+        <p>{{ t.footer.base }}</p>
+        <p class="dato">{{ t.footer.lema }}</p>
+      </div>
+    </div>
+  </footer>

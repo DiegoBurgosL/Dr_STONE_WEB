@@ -1,0 +1,28 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="seccion seccion-inicio">
+      <div class="contenedor">
+        <p class="hero-eyebrow">{{ t.manga.eyebrow }}</p>
+        <h1 class="titulo-pagina">{{ t.manga.h1 }}</h1>
+        <p class="seccion-subtitulo">{{ autores }}</p>
+
+        <div class="info-general-manga">
+          <div class="item"><span class="valor">{{ manga.capitulos }}</span><span class="etiqueta">{{ t.manga.stat_capitulos }}</span></div>
+          <div class="item"><span class="valor">{{ manga.volumenes }}</span><span class="etiqueta">{{ t.manga.stat_volumenes }}</span></div>
+          <div class="item"><span class="valor">{{ manga.arcos }}</span><span class="etiqueta">{{ t.manga.stat_arcos }}</span></div>
+          <div class="item"><span class="valor">{{ manga.anios }}</span><span class="etiqueta">{{ t.manga.stat_publicacion }}</span></div>
+        </div>
+
+        <h2 class="seccion-titulo seccion-titulo-espaciado">{{ t.manga.explora }}</h2>
+        <div class="grilla-elementos">
+          {% for c in tarjetas %}
+          <a class="tarjeta-elemento" href="{{ c.href }}">
+            <span class="simbolo" aria-hidden="true">{{ c.simbolo }}</span>
+            <span class="nombre">{{ c.nombre }}</span>
+            <span class="descripcion">{{ c.desc }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

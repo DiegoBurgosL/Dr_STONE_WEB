@@ -1,0 +1,48 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="hero">
+      <div class="contenedor">
+        <nav class="enlaces-oficiales" aria-label="{{ t.inicio.enlaces_titulo }}">
+          <span class="enlaces-oficiales-titulo">{{ t.inicio.enlaces_titulo }}</span>
+          <ul>
+            {% for e in t.inicio.enlaces_oficiales %}
+            <li><a href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ e.texto }}<span class="solo-lectores"> {{ t.comun.nueva_pestana }}</span></a></li>
+            {% endfor %}
+            <li><a class="ver-todos" href="#creditos">{{ t.inicio.enlaces_todos }}</a></li>
+          </ul>
+        </nav>
+
+        <p class="hero-eyebrow">{{ t.inicio.eyebrow }}</p>
+        <h1>{{ t.inicio.h1_antes }}<span>{{ t.inicio.h1_resalte }}</span></h1>
+        <p>{{ t.inicio.intro }}</p>
+        <div class="hero-cta">
+          <a class="boton boton-primario" href="{{ inicio }}Anime/home_seasons.html">{{ t.inicio.cta_anime }}</a>
+          <a class="boton boton-secundario" href="{{ inicio }}Manga/home_manga.html">{{ t.inicio.cta_manga }}</a>
+        </div>
+
+        <div class="stats-barra">
+          <div class="stat-item"><span class="valor">{{ stats.episodios }}</span><span class="etiqueta">{{ t.inicio.stat_episodios }}</span></div>
+          <div class="stat-item"><span class="valor">{{ stats.personajes }}</span><span class="etiqueta">{{ t.inicio.stat_personajes }}</span></div>
+          <div class="stat-item"><span class="valor">{{ stats.temporadas }}</span><span class="etiqueta">{{ t.inicio.stat_temporadas }}</span></div>
+          <div class="stat-item"><span class="valor">{{ stats.capitulos }}</span><span class="etiqueta">{{ t.inicio.stat_capitulos }}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">{{ t.inicio.explora_titulo }}</h2>
+        <p class="seccion-subtitulo">{{ t.inicio.explora_sub }}</p>
+
+        <div class="grilla-elementos">
+          {% for item in nav %}
+          <a class="tarjeta-elemento" href="{{ item.href }}">
+            <span class="simbolo" aria-hidden="true">{{ t.inicio.tarjetas[item.clave].simbolo }}</span>
+            <span class="nombre">{{ item.texto }}</span>
+            <span class="descripcion">{{ t.inicio.tarjetas[item.clave].desc }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}

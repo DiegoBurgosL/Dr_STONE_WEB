@@ -1,0 +1,18 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="seccion seccion-inicio">
+      <div class="contenedor">
+        {% if volver_href %}<p class="hero-eyebrow"><a href="{{ volver_href }}">{{ volver_texto }}</a></p>{% endif %}
+        <h1 class="titulo-pagina">{{ h1 }}</h1>
+        <div class="proximamente">
+          <p class="simbolo" aria-hidden="true">{{ simbolo }}</p>
+          <h2>{{ t.proximamente.titulo }}</h2>
+          <p>{{ texto }}</p>
+          <div class="hero-cta">
+            <a class="boton boton-primario" href="{{ inicio }}Anime/home_seasons.html">{{ t.nav.anime }}</a>
+            <a class="boton boton-secundario" href="{{ inicio }}Manga/home_manga.html">{{ t.nav.manga }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

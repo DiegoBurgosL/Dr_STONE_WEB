@@ -1,0 +1,93 @@
+{
+  "personajes": [
+    {
+      "id": "senku-ishigami",
+      "nombre": "Senku Ishigami",
+      "nombre_japones": "石神 千空",
+      "romaji": "Ishigami Senkū",
+      "alias": [
+        "Dr. Stone",
+        "El científico de 3700 años",
+        "Senku-chan (por Gen)"
+      ],
+      "edad": {
+        "inicio_serie": 16,
+        "nota": "Aparenta seguir en los 16 tras la petrificación, aunque pasaron ~3700 años"
+      },
+      "ocupacion": "Científico / Líder del Reino de la Ciencia",
+      "afiliacion": ["Reino de la Ciencia"],
+      "estado": "vivo",
+      "primera_aparicion": {
+        "anime_episodio_id": "ep-01-01",
+        "manga_capitulo": 1
+      },
+      "seiyuu": "Yūsuke Kobayashi",
+      "voz_latino": "Pendiente de completar",
+      "descripcion_corta": "Genio científico obsesionado con reconstruir la civilización usando el método científico tras despertar de la petrificación.",
+      "biografia": "Texto largo con la biografía completa del personaje, su desarrollo a lo largo de la serie, motivaciones, relación con su padre Byakuya, etc.",
+      "habilidades": [
+        "Conocimiento científico enciclopédico",
+        "Química",
+        "Ingeniería",
+        "Astronomía",
+        "Pensamiento estratégico"
+      ],
+      "relaciones": [
+        { "personaje_id": "byakuya-ishigami", "tipo": "padre" },
+        { "personaje_id": "taiju-oki", "tipo": "mejor amigo" },
+        { "personaje_id": "yuzuriha-ogawa", "tipo": "amiga de la infancia" },
+        { "personaje_id": "gen-asagiri", "tipo": "mejor amigo" }
+      ],
+      "tema_color": {
+        "primario": "#7CB518",
+        "secundario": "#1B4332",
+        "acento": "#F4C430",
+        "texto_sobre_primario": "#0A0A0A"
+      },
+      "imagenes": {
+        "perfil": "/assets/img/personajes/senku_perfil.webp",
+        "banner": "/assets/img/personajes/senku_banner.webp"
+      },
+      "citas_destacadas": ["Esto va a ser exhilarante (10 billion percent)."]
+    },
+    {
+      "id": "taiju-oki",
+      "nombre": "Taiju Oki",
+      "nombre_japones": "大木 大樹",
+      "romaji": "Ōki Taiju",
+      "alias": ["El hombre más fuerte físicamente del Reino de la Ciencia"],
+      "edad": { "inicio_serie": 16, "nota": null },
+      "ocupacion": "Apoyo físico / Recolector",
+      "afiliacion": ["Reino de la Ciencia"],
+      "estado": "vivo",
+      "primera_aparicion": {
+        "anime_episodio_id": "ep-01-01",
+        "manga_capitulo": 1
+      },
+      "seiyuu": "Kaito Ishikawa",
+      "voz_latino": "Pendiente de completar",
+      "descripcion_corta": "Mejor amigo de Senku, enorme fuerza física y determinación, enamorado de Yuzuriha desde la secundaria.",
+      "biografia": "Texto largo con biografía completa.",
+      "habilidades": [
+        "Fuerza bruta",
+        "Resistencia física",
+        "Determinación inquebrantable"
+      ],
+      "relaciones": [
+        { "personaje_id": "senku-ishigami", "tipo": "mejor amigo" },
+        { "personaje_id": "yuzuriha-ogawa", "tipo": "interés amoroso" }
+      ],
+      "tema_color": {
+        "primario": "#E8752E",
+        "secundario": "#7A3B12",
+        "acento": "#FFD166",
+        "texto_sobre_primario": "#0A0A0A"
+      },
+      "imagenes": {
+        "perfil": "/assets/img/personajes/taiju_perfil.webp",
+        "banner": "/assets/img/personajes/taiju_banner.webp"
+      },
+      "citas_destacadas": []
+    }
+  ]
+}

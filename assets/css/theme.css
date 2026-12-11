@@ -1,0 +1,130 @@
+/* ============================================================
+   TOKENS DE DISEÑO — Dr. STONE Wiki
+
+   Paleta oficial (la ÚNICA de la web). Los 5 valores de cada modo son
+   exactamente los definidos por el proyecto; todo lo demás se DERIVA de
+   ellos con color-mix(), sin introducir tonos nuevos.
+
+   Cómo se decide el tema:
+     1. <html data-theme="light|dark"> lo fija el script del <head>
+        (incrustado en cada página por generar_sitio.py).
+     2. Sin JavaScript, @media (prefers-color-scheme) sigue al sistema.
+   Modos guardados por el usuario: "system" (por defecto) | "light" | "dark".
+   ============================================================ */
+
+/* ---------- Fuentes autoalojadas (sin Google Fonts) ---------- */
+@font-face { font-family: "Space Grotesk"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
+
+/* ---------- Modo claro (por defecto) ---------- */
+:root {
+  color-scheme: light;
+
+  --text: #1C1F1D;
+  --background: #EFECE1;
+  --primary: #DFDDD3;
+  --secondary: #2D6A4F;
+  --accent: #D97706;
+
+  /* Derivados que dependen del modo (ver informe de contraste) */
+  --secondary-text: var(--secondary);                                /* 5.40:1 sobre --background */
+  --accent-text: color-mix(in srgb, var(--accent) 60%, var(--text)); /* ≈#8D540F, 5.21:1 */
+  --on-accent: var(--text);                                          /* texto sobre relleno --accent: 5.22:1 */
+  --shadow-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+/* ---------- Modo oscuro: sigue al sistema si no se eligió nada ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --text: #EFECE1;
+    --background: #111613;
+    --primary: #1B221E;
+    --secondary: #3B8262;
+    --accent: #F59E0B;
+
+    --secondary-text: color-mix(in srgb, var(--secondary) 84%, var(--text)); /* ≈#589376, 5.10:1 */
+    --accent-text: var(--accent);                                            /* 8.52:1 */
+    --on-accent: var(--background);                                          /* 8.52:1 */
+    --shadow-color: rgb(0 0 0 / 0.55);
+  }
+}
+
+/* ---------- Modo oscuro: elegido explícitamente (o resuelto por el script) ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --text: #EFECE1;
+  --background: #111613;
+  --primary: #1B221E;
+  --secondary: #3B8262;
+  --accent: #F59E0B;
+
+  --secondary-text: color-mix(in srgb, var(--secondary) 84%, var(--text));
+  --accent-text: var(--accent);
+  --on-accent: var(--background);
+  --shadow-color: rgb(0 0 0 / 0.55);
+}
+
+/* ---------- Derivados comunes a ambos modos ---------- */
+:root {
+  --text-muted: color-mix(in srgb, var(--text) 70%, var(--background));      /* 5.7:1 claro · 8.0:1 oscuro */
+  --border: color-mix(in srgb, var(--text) 22%, var(--background));          /* bordes decorativos */
+  --border-strong: color-mix(in srgb, var(--text) 55%, var(--background));   /* controles: ≥3:1 (WCAG 1.4.11) */
+  --secondary-hover: color-mix(in srgb, var(--secondary) 80%, var(--text));
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--background));
+  --focus-ring: var(--accent-text);                                          /* ≥5.2:1 en ambos modos */
+  --overlay: color-mix(in srgb, var(--background) 82%, transparent);
+  --shadow-card: 0 12px 28px -14px var(--shadow-color);
+
+  /* --- Tipografía --- */
+  --fuente-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --fuente-cuerpo: "Source Serif 4", Georgia, serif;
+  --fuente-dato: "JetBrains Mono", "Courier New", monospace;
+
+  --tam-xs: 0.75rem;
+  --tam-sm: 0.875rem;
+  --tam-base: 1rem;
+  --tam-md: 1.125rem;
+  --tam-lg: 1.5rem;
+  --tam-xl: 2rem;
+  --tam-2xl: 2.75rem;
+  --tam-3xl: 3.75rem;
+
+  /* --- Espaciado --- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 1rem;
+  --esp-4: 1.5rem;
+  --esp-5: 2.5rem;
+  --esp-6: 4rem;
+  --esp-7: 6rem;
+
+  --radio-sm: 6px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+
+  --transicion: 180ms ease;
+  --ratio-poster: 2 / 3; /* los posters de temporada son verticales */
+}
+
+/* Respeta si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

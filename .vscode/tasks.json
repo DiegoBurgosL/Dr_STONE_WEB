@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Generar sitio (es + en) y validar",
+      "type": "shell",
+      "command": "python generar_sitio.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verificar contraste de la paleta",
+      "type": "shell",
+      "command": "python verificar_contraste.py",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "_ayuda": "Todas las URLs del sitio viven aquí. Cada enlace tiene 'url' (igual para todos los idiomas) o 'url_es' / 'url_en' si cambia por idioma. Los textos están en i18n/*.json y apuntan a estas claves con \"enlace\": \"<clave>\".",
+  "inagaki": {
+    "url": "https://x.com/reach_ina"
+  },
+  "boichi": {
+    "url": "https://x.com/Boichi_Bo1"
+  },
+  "manga_x": {
+    "url": "https://x.com/DrSTONE_off"
+  },
+  "anime_web": {
+    "url": "https://dr-stone.jp/"
+  },
+  "anime_x_jp": {
+    "url": "https://x.com/STONE_anime_off"
+  },
+  "anime_x_es": {
+    "url": "https://x.com/DrStone_ES"
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@stone_anime_off"
+  },
+  "tms": {
+    "url": "https://tmsanime.com/project/dr-stone"
+  },
+  "toho_youtube": {
+    "url": "https://www.youtube.com/tohoanimation"
+  },
+  "playlist": {
+    "url": "https://www.youtube.com/playlist?list=PLtdSPZNWT1AtYMycjEmi83rWuFvRDTHnz"
+  },
+  "mangaplus_es": {
+    "url": "https://mangaplus.shueisha.co.jp/titles/200022"
+  },
+  "mangaplus_en": {
+    "url": "https://mangaplus.shueisha.co.jp/titles/100010"
+  },
+  "mangaplus_reboot": {
+    "url": "https://mangaplus.shueisha.co.jp/titles/100073"
+  },
+  "crunchyroll": {
+    "url_es": "https://www.crunchyroll.com/es/series/GYEXQKJG6/dr-stone",
+    "url_en": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+  },
+  "netflix": {
+    "url_es": "https://www.netflix.com/es/title/81046193",
+    "url_en": "https://www.netflix.com/title/81046193"
+  },
+  "prime": {
+    "url_es": "https://www.primevideo.com/-/es/detail/0MW0LK0F7UG8GRIHYJG4D36GEF",
+    "url_en": "https://www.primevideo.com/detail/0MW0LK0F7UG8GRIHYJG4D36GEF"
+  },
+  "hulu": {
+    "url": "https://www.hulu.com/series/dr-stone-148925d5-ea60-4277-b0f6-7b2ded20b2d0"
+  },
+  "disney": {
+    "url_es": "https://www.disneyplus.com/es-us/browse/entity-148925d5-ea60-4277-b0f6-7b2ded20b2d0",
+    "url_en": "https://www.disneyplus.com/en-us/browse/entity-148925d5-ea60-4277-b0f6-7b2ded20b2d0"
+  },
+  "apple": {
+    "url_es": "https://tv.apple.com/us/show/dr-stone/umc.cmc.7g2j1496wukn9p4byllsmfgfk?l=es",
+    "url_en": "https://tv.apple.com/us/show/dr-stone/umc.cmc.7g2j1496wukn9p4byllsmfgfk?l=en"
+  },
+  "mal": {
+    "url": "https://myanimelist.net/anime/38691/Dr_Stone"
+  },
+  "anilist": {
+    "url": "https://anilist.co/anime/105333/Dr-Stone"
+  },
+  "imdb": {
+    "url": "https://www.imdb.com/title/tt9679542/"
+  }
+}

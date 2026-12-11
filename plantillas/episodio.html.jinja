@@ -1,0 +1,49 @@
+{% extends "_base.html.jinja" %}
+{% block main %}
+    <section class="seccion seccion-inicio">
+      <div class="contenedor pagina-episodio">
+        <p class="hero-eyebrow"><a href="../{{ temporada.archivo }}">{{ t.episodio.volver.format(numero=temporada.numero) }}</a></p>
+
+        {% if episodio.imagen_existe %}
+        <figure class="imagen-episodio">
+          <img src="{{ episodio.imagen | src(raiz) }}" width="{{ episodio.imagen_ancho }}" height="{{ episodio.imagen_alto }}" alt="{{ t.episodio.imagen_alt.format(n=episodio.numero_episodio) }}" decoding="async">
+        </figure>
+        {% endif %}
+
+        <span class="num-ep">{{ t.episodio.etiqueta.format(n=episodio.numero_episodio, absoluto=episodio.numero_absoluto) }}</span>
+        <h1 class="titulo-pagina"{% if episodio.titulo_lang != lang %} lang="{{ episodio.titulo_lang }}"{% endif %}>{{ episodio.titulo_mostrar }}</h1>
+
+        <p class="titulos-alt">
+          {% if episodio.titulo_japones or episodio.titulo_romaji %}
+            {% if episodio.titulo_japones %}<span lang="ja">{{ episodio.titulo_japones }}</span>{% endif %}
+            {% if episodio.titulo_japones and episodio.titulo_romaji %} · {% endif %}
+            {% if episodio.titulo_romaji %}<span lang="ja-Latn">{{ episodio.titulo_romaji }}</span>{% endif %}
+          {% else %}{{ t.episodio.alt_pendiente }}{% endif %}
+        </p>
+
+        <dl class="ficha-datos">
+          <div><dt>{{ t.episodio.fecha }}</dt><dd>{{ episodio.fecha_texto }}</dd></div>
+          <div><dt>{{ t.episodio.director }}</dt><dd>{{ episodio.director or "—" }}</dd></div>
+          <div><dt>{{ t.episodio.guionista }}</dt><dd>{{ episodio.guionista or "—" }}</dd></div>
+          <div><dt>{{ t.episodio.capitulos }}</dt><dd>{{ episodio.capitulos_manga_cubiertos | join(", ") if episodio.capitulos_manga_cubiertos else t.comun.pendiente }}</dd></div>
+          {% if episodio.imdb_rating %}<div><dt>{{ t.episodio.imdb }}</dt><dd>{{ episodio.imdb_rating }}/10</dd></div>{% endif %}
+        </dl>
+
+        {% if episodio.sinopsis_texto %}
+          <p{% if episodio.sinopsis_lang != lang %} lang="{{ episodio.sinopsis_lang }}"{% endif %}>{{ episodio.sinopsis_texto }}</p>
+          {% if episodio.sinopsis_lang != lang %}<span class="badge-pendiente">{{ t.episodio.sinopsis_sin_traduccion }}</span>{% endif %}
+        {% else %}
+          <span class="badge-pendiente">{{ t.episodio.sin_sinopsis }}</span>
+        {% endif %}
+
+        <nav class="nav-episodios-adyacentes" aria-label="{{ t.episodio.nav_aria }}">
+          {% if anterior %}
+            <a href="{{ anterior.id }}.html" class="nav-ep-link nav-ep-anterior">← {{ t.episodio.ep_largo.format(n=anterior.numero_absoluto, titulo=anterior.titulo_mostrar) }}</a>
+          {% else %}<span></span>{% endif %}
+          {% if siguiente %}
+            <a href="{{ siguiente.id }}.html" class="nav-ep-link nav-ep-siguiente">{{ t.episodio.ep_largo.format(n=siguiente.numero_absoluto, titulo=siguiente.titulo_mostrar) }} →</a>
+          {% else %}<span></span>{% endif %}
+        </nav>
+      </div>
+    </section>
+{% endblock %}
