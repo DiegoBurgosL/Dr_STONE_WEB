@@ -36,7 +36,7 @@ IDIOMA_DEFECTO = "es"      # el que vive en la raíz del sitio
 # Secciones que aún no existen: se generan como "Próximamente".
 # Cuando construyas una de verdad, quítala de esta lista y crea su plantilla.
 
-CARPETA_HTML = "Dr_STONE_FanWEB"
+CARPETA_HTML = "Dr_STONE_WEB"
 
 SECCIONES_PROXIMAMENTE = {
     "personajes": "Personajes/home_personajes.html",
