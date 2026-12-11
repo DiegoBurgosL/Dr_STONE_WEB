@@ -1,40 +1,9 @@
 #!/usr/bin/env python3
-"""
-generar_sitio.py — Genera TODAS las páginas HTML del sitio (español e inglés)
-a partir de las plantillas Jinja de plantillas/, los textos de i18n/ y los
-datos de Data/. Reemplaza a generar_anime.py.
-
-Qué genera (cada página en cada idioma):
-    index.html                              Inicio
-    Anime/home_seasons.html                 Temporadas
-    Anime/season{N}.html                    Una página por temporada
-    Anime/episodios/ep-XX-YY.html           Una página por episodio
-    Manga/home_manga.html                   Inicio del manga
-    Manga/arcos|capitulos|volumenes.html    (en inglés: aviso "solo en español")
-    Personajes|Ciencia|Calificaciones|Timeline/home_*.html   "Próximamente"
-
-El idioma por defecto (español) vive en la raíz; los demás idiomas en una
-carpeta con su código (en/, y mañana ja/, pt/…). Las imágenes, fuentes, CSS,
-JS y datos son compartidos: no se duplican.
-
-Por qué todo se genera aquí y no con fetch() en el navegador:
-    el header y el footer ya vienen dentro del HTML, así que no hay petición
-    extra, no hay salto de diseño (CLS), el menú existe aunque falle el
-    JavaScript, y los buscadores ven la navegación. (Las páginas de manga cargan JSON
-    con fetch, por lo que esas requieren Live Server o un hosting.)
-
-Uso:
-    python generar_sitio.py              # genera y valida
-    python generar_sitio.py --sin-validar
-
-Configuración (ver bloque CONFIGURACIÓN): SITE_URL y CONTACTO.
-"""
-
 import copy
 import json
 import os
 import re
-import shutil
+import shutil  # noqa: F401
 import sys
 from datetime import date
 from pathlib import Path
@@ -47,14 +16,10 @@ try:
 except ImportError:  # Pillow es opcional: sin él no se escriben width/height
     Image = None
 
-# ============================================================================
-# CONFIGURACIÓN
-# ============================================================================
-# URL pública del sitio, SIN barra final. Mientras esté vacía no se generan
-# canonical, hreflang, sitemap.xml ni robots.txt (necesitan URLs absolutas).
-#   GitHub Pages (proyecto):  "https://usuario.github.io/Dr_STONE_WEB"
-#   Dominio propio:           "https://dr-stone-wiki.ejemplo.com"
-SITE_URL = ""
+
+# region 1. CONFIGURACIÓN
+
+SITE_URL = os.environ.get("SITE_URL", "")
 
 # Correo o URL para que un titular de derechos pida retirar contenido.
 # Si queda vacío, esa línea no se muestra en el aviso legal.
@@ -100,11 +65,11 @@ ENV = Environment(
 
 
 ENV.filters["src"] = lambda ruta, raiz: ruta if es_url(ruta) else f"{raiz}{ruta}"
+# endregion
 
 
-# ----------------------------------------------------------------------------
-# Utilidades
-# ----------------------------------------------------------------------------
+# region 2. UTILIDADES
+
 def es_url(valor) -> bool:
     return bool(re.match(r"https?://", valor or ""))
 def cargar_json(ruta: Path):
@@ -144,7 +109,7 @@ def dimensiones(ruta_rel: str):
             try:
                 with Image.open(ruta) as im:
                     res = im.size
-            except Exception:
+            except Exception:  # noqa: BLE001
                 res = (0, 0)
     _cache_dim[ruta_rel] = res
     return res
@@ -218,11 +183,11 @@ def texto_episodios(n: int, t: dict) -> str:
 def recortar(texto: str, largo: int = 158) -> str:
     texto = " ".join(texto.split())
     return texto if len(texto) <= largo else texto[: largo - 1].rstrip() + "…"
+# endregion
 
 
-# ----------------------------------------------------------------------------
-# Rutas y renderizado
-# ----------------------------------------------------------------------------
+# region 3. RUTAS Y RENDERIZADO
+
 def ruta_salida(lang: str, ruta: str) -> Path:
     base = RAIZ if lang == IDIOMA_DEFECTO else RAIZ / lang
     return base / ruta
@@ -326,11 +291,11 @@ def limpiar_generado_previo():
         while carpeta != RAIZ and carpeta.is_dir() and not any(carpeta.iterdir()):
             carpeta.rmdir()
             carpeta = carpeta.parent
+# endregion
 
 
-# ----------------------------------------------------------------------------
-# Construcción
-# ----------------------------------------------------------------------------
+# region 4. CONSTRUCCION
+
 def preparar_episodio(e: dict, lang: str, t: dict) -> dict:
     ep = dict(e)
     if lang == "es":
@@ -553,3 +518,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+# endregion
