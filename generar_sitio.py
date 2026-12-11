@@ -23,7 +23,7 @@ SITE_URL = os.environ.get("SITE_URL", "")
 
 # Correo o URL para que un titular de derechos pida retirar contenido.
 # Si queda vacío, esa línea no se muestra en el aviso legal.
-CONTACTO = ""
+CONTACTO = "diyebu2002@gmail.com"
 
 # Imagen por defecto al compartir el sitio en redes (Open Graph / Twitter), 1200×630.
 # Ruta relativa a la raíz del sitio o URL https. Se usa solo si SITE_URL está definida
