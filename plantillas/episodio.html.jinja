@@ -2,7 +2,7 @@
 {% block main %}
     <section class="seccion seccion-inicio">
       <div class="contenedor pagina-episodio">
-        <p class="hero-eyebrow"><a href="../{{ temporada.archivo }}">{{ t.episodio.volver.format(numero=temporada.numero) }}</a></p>
+        <p class="hero-eyebrow"><a href="{{ url(temporada.pagina) }}">{{ t.episodio.volver.format(numero=temporada.numero) }}</a></p>
 
         {% if episodio.imagen_existe %}
         <figure class="imagen-episodio">
@@ -38,10 +38,10 @@
 
         <nav class="nav-episodios-adyacentes" aria-label="{{ t.episodio.nav_aria }}">
           {% if anterior %}
-            <a href="{{ anterior.id }}.html" class="nav-ep-link nav-ep-anterior">← {{ t.episodio.ep_largo.format(n=anterior.numero_absoluto, titulo=anterior.titulo_mostrar) }}</a>
+            <a href="{{ url(anterior.pagina) }}" class="nav-ep-link nav-ep-anterior">← {{ t.episodio.ep_largo.format(n=anterior.numero_absoluto, titulo=anterior.titulo_mostrar) }}</a>
           {% else %}<span></span>{% endif %}
           {% if siguiente %}
-            <a href="{{ siguiente.id }}.html" class="nav-ep-link nav-ep-siguiente">{{ t.episodio.ep_largo.format(n=siguiente.numero_absoluto, titulo=siguiente.titulo_mostrar) }} →</a>
+            <a href="{{ url(siguiente.pagina) }}" class="nav-ep-link nav-ep-siguiente">{{ t.episodio.ep_largo.format(n=siguiente.numero_absoluto, titulo=siguiente.titulo_mostrar) }} →</a>
           {% else %}<span></span>{% endif %}
         </nav>
       </div>

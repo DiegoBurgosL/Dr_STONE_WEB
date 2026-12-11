@@ -500,3 +500,7 @@ body > * { position: relative; z-index: 1; }
 .legal-copy { font-family: var(--fuente-dato); font-size: var(--tam-sm); color: var(--text); margin-bottom: var(--esp-2); }
 
 @media (pointer: coarse) { .control-segmentado button { min-height: 44px; } .enlaces-oficiales a { min-height: 44px; } }
+
+/* Enlaces dentro del aviso legal (correo de contacto) */
+.aviso-legal a { color: var(--secondary-text); text-decoration: underline; text-underline-offset: 3px; }
+.aviso-legal a:hover { color: var(--text); }

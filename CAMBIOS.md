@@ -7,12 +7,16 @@ editar  plantillas/*.jinja · i18n/*.json · Data/*.json · assets/css · assets
    ↓
 python generar_sitio.py        (o en VS Code: Ctrl+Shift+B)
    ↓
-Live Server  →  abrir index.html
+Live Server  →  abrir Dr_STONE_FanWEB/index.html
 ```
 
-`generar_sitio.py` crea las 220 páginas (110 en español + 110 en inglés), escribe
+`generar_sitio.py` crea en `Dr_STONE_FanWEB/` el sitio completo (las 220 páginas) (110 en español + 110 en inglés), escribe
 `IMAGENES_PENDIENTES.md` y al final ejecuta `validar_sitio.py` (datos, textos i18n y enlaces internos). Nunca edites a mano
-los HTML generados: se sobrescriben. La lista exacta está en `.generado.txt`.
+nada dentro de `Dr_STONE_FanWEB/`: la carpeta se borra y se recrea en cada ejecución.
+
+**Tus ajustes** (URL pública y contacto legal) van en `configuracion.py`, un archivo que no se
+sobrescribe al recibir versiones nuevas de `generar_sitio.py`. En GitHub Actions, la variable
+`SITE_URL` del flujo tiene prioridad.
 
 Otros comandos:
 - `python verificar_contraste.py` — informe WCAG de la paleta (modo claro y oscuro).
@@ -165,3 +169,60 @@ también tus imágenes: usa solo material que puedas publicar.
 5. Si el repo es público: regenerar la API key de OMDb que estaba en el código antiguo.
 6. Datos: se corrigieron erratas evidentes en `story_arcs.json` (acentos en eventos de los arcos 1–2,
    «Vs. Hyoga Arc», «Globetrotting Arc»); revísalas si querías otros nombres.
+
+## 10. Seguridad: política de contenido (CSP)
+
+Cada página incluye una `Content-Security-Policy` (en una etiqueta `<meta>`) que le dice al navegador
+qué puede cargar. Como todo el sitio es propio, casi todo es `'self'`:
+
+| Directiva | Valor | Efecto |
+|---|---|---|
+| `script-src` | `'self'` + hash del script del tema | solo corre tu JS y el script del tema (autorizado por su SHA-256 exacto); un script inyectado se bloquea |
+| `style-src` | `'self'` | sin estilos en línea |
+| `img-src` | `'self' data: https:` | imágenes propias o con URL `https://` (por si usas alojamiento externo) |
+| `connect-src` | `'self'` | el JS solo puede pedir datos a tu sitio |
+| `font-src` | `'self'` | fuentes propias |
+| `object-src`, `base-uri`, `form-action` | `'none'` / `'self'` | cierran vías típicas de inyección |
+
+- **Cuándo está activa:** al generar para publicar (con `SITE_URL`, es decir, en GitHub Actions) o
+  con `python generar_sitio.py --csp`. En local queda desactivada a propósito, porque Live Server
+  inyecta su propio script para recargar la página y la política lo bloquearía.
+- **Cómo se comprobó:** 14 tipos de página (es/en) con tema, menú, modales y orden de capítulos,
+  con la política activa: 0 violaciones. Además un script inyectado, un script externo y una petición a
+  otro dominio se bloquearon como debe ser. `validar_sitio.py` revisa en cada build que no haya
+  estilos en línea, manejadores `onclick=…` ni scripts no autorizados, y que el hash coincida.
+- **Si editas `plantillas/_tema-inicial.js`:** el hash se recalcula solo al generar.
+- **Si agregas un servicio externo** (analítica, un video incrustado, fuentes de Google…): hay que
+  autorizar su dominio en `construir_csp()` de `generar_sitio.py`; si no, el navegador lo bloqueará
+  y verás el motivo en la consola.
+- **Límite:** GitHub Pages no permite cabeceras HTTP propias, y `frame-ancestors` (impedir que otra
+  web te incruste en un marco) solo funciona como cabecera, no en `<meta>`. Cloudflare Pages o
+  Netlify sí permiten esas cabeceras si algún día lo necesitas.
+
+## 11. Estructura de carpetas y URLs limpias
+
+```
+Dr_STONE_WEB/                 ← proyecto (lo que editas)
+├── Data/  assets/  i18n/  plantillas/  configuracion.py  generar_sitio.py …
+└── Dr_STONE_FanWEB/          ← SITIO GENERADO (no editar; es lo que se publica)
+    ├── index.html            →  tu-sitio/
+    ├── Anime/ Manga/ Personajes/ …   →  tu-sitio/Anime/ , tu-sitio/Manga/ …
+    ├── en/                   →  versión en inglés
+    └── assets/  Data/        →  copia de las del proyecto (el sitio es autosuficiente)
+```
+
+- **Direcciones sin `index.html` ni `.html`:** cada página es `carpeta/index.html` y los enlaces
+  apuntan a la carpeta (`/Anime/season1/`). Funciona igual en Live Server, GitHub Pages y
+  cualquier hosting, sin configurar nada.
+- **Se publica la carpeta `Dr_STONE_FanWEB/` entera**, no el proyecto: así la dirección del sitio es
+  `https://diegoburgosl.github.io/Dr_STONE_WEB/` (sin el nombre de la carpeta en la URL).
+  En el flujo de GitHub Actions: `path: Dr_STONE_FanWEB` en el paso `upload-pages-artifact`.
+- **Qué editar:** siempre las fuentes del proyecto (`assets/`, `Data/`, `i18n/`, `plantillas/`).
+  Después `python generar_sitio.py`, que las copia al sitio generado.
+- **Cambiar el nombre de la carpeta de salida:** `CARPETA_SALIDA` en `configuracion.py`. El
+  generador solo borra una carpeta que él mismo creó (lleva una marca interna) y rechaza nombres
+  como `assets` o `Data`.
+- **Git:** el sitio generado se puede dejar fuera del repositorio (`/Dr_STONE_FanWEB/` en `.gitignore`)
+  si lo construye GitHub Actions.
+- **Contacto:** `CONTACTO` en `configuracion.py`; un correo se muestra como enlace `mailto:` clicable
+  y una URL como enlace normal.

@@ -8,27 +8,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#EFECE1">
 
-  {# Tema inicial: se resuelve ANTES del primer pintado (evita FOUC). Respeta
-     la elección guardada y, si no hay, prefers-color-scheme. Migra la clave
-     antigua "dr-stone-tema". Ver también assets/js/site.js. #}
-  <script>
-    (function () {
-      var r = document.documentElement, modo = "system";
-      try {
-        var s = localStorage.getItem("dr-stone-theme");
-        if (!s) {
-          var viejo = localStorage.getItem("dr-stone-tema");
-          s = viejo === "claro" ? "light" : viejo === "oscuro" ? "dark" : null;
-        }
-        if (s === "light" || s === "dark" || s === "system") modo = s;
-      } catch (e) {}
-      var oscuro = modo === "dark" || (modo === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      r.setAttribute("data-theme-mode", modo);
-      r.setAttribute("data-theme", oscuro ? "dark" : "light");
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute("content", oscuro ? "#111613" : "#EFECE1");
-    })();
-  </script>
+  {% if csp %}<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+  {% endif %}
+  {# Tema inicial: se resuelve ANTES del primer pintado (evita FOUC). Respeta la
+     elección guardada y, si no hay, prefers-color-scheme. El código está en
+     plantillas/_tema-inicial.js; la CSP lo autoriza por su hash exacto. #}
+  <script>{{ script_tema | safe }}</script>
 
   {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
   {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.codigo }}" href="{{ alt.url }}">

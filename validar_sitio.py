@@ -22,6 +22,12 @@ from urllib.parse import unquote, urlparse
 RAIZ = Path(__file__).parent
 DATA = RAIZ / "Data"
 
+try:
+    import configuracion as _cfg
+except ImportError:
+    _cfg = None
+SALIDA = RAIZ / (getattr(_cfg, "CARPETA_SALIDA", "") or "Dr_STONE_FanWEB")   # sitio generado
+
 
 def _json(nombre):
     with open(DATA / nombre, encoding="utf-8") as f:
@@ -93,6 +99,73 @@ def validar_datos() -> list[tuple[str, str]]:
     return r
 
 
+# ----------------------------------------------------------------------------
+# 2b) Compatibilidad con la Content-Security-Policy
+# ----------------------------------------------------------------------------
+class _Csp(HTMLParser):
+    """Busca todo lo que una CSP estricta bloquearía: estilos en línea,
+    manejadores onclick=…, <style>, y scripts en línea que no sean el del tema."""
+
+    TIPOS_DATOS = {"application/json", "application/ld+json"}
+
+    def __init__(self):
+        super().__init__()
+        self.problemas: list[str] = []
+        self.scripts_en_linea: list[str] = []
+        self.csp: str | None = None
+        self._en_script = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for nombre in a:
+            if nombre == "style":
+                self.problemas.append("atributo style=")
+            elif nombre.startswith("on"):
+                self.problemas.append(f"manejador {nombre}=")
+        if tag == "style":
+            self.problemas.append("bloque <style>")
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "content-security-policy":
+            self.csp = a.get("content")
+        if tag == "script" and not a.get("src") and a.get("type", "") not in self.TIPOS_DATOS:
+            self._en_script = []
+
+    def handle_data(self, data):
+        if self._en_script is not None:
+            self._en_script.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._en_script is not None:
+            self.scripts_en_linea.append("".join(self._en_script))
+            self._en_script = None
+
+
+def validar_csp(archivos_html: list[Path]) -> list[tuple[str, str]]:
+    import base64
+    import hashlib
+    r: list[tuple[str, str]] = []
+    tema = (RAIZ / "plantillas" / "_tema-inicial.js").read_text(encoding="utf-8").strip()
+    hash_esperado = "sha256-" + base64.b64encode(hashlib.sha256(tema.encode("utf-8")).digest()).decode()
+    con_csp = 0
+    for ruta in archivos_html:
+        if "plantillas" in ruta.parts:
+            continue
+        p = _Csp()
+        p.feed(ruta.read_text(encoding="utf-8"))
+        nombre = ruta.relative_to(SALIDA)
+        for problema in sorted(set(p.problemas)):
+            r.append(("ERROR", f"{nombre}: {problema} (la CSP lo bloquearía)"))
+        extra = [x for x in p.scripts_en_linea if x.strip() != tema]
+        if extra:
+            r.append(("ERROR", f"{nombre}: script en línea no autorizado por la CSP"))
+        if p.csp:
+            con_csp += 1
+            if hash_esperado not in p.csp:
+                r.append(("ERROR", f"{nombre}: el hash de la CSP no coincide con el script del tema"))
+    if con_csp:
+        r.append(("INFO", f"CSP presente y consistente en {con_csp} páginas."))
+    return r
+
+
 def _claves(d, prefijo=""):
     out = set()
     for k, v in d.items():
@@ -156,13 +229,16 @@ def validar_enlaces(archivos_html: list[Path]) -> list[tuple[str, str]]:
                 continue
             if ref.startswith("#"):
                 if ref[1:] not in p.ids:
-                    r.append(("ERROR", f"{ruta.relative_to(RAIZ)}: ancla inexistente {ref}"))
+                    r.append(("ERROR", f"{ruta.relative_to(SALIDA)}: ancla inexistente {ref}"))
                 continue
             destino = unquote(urlparse(ref).path)
             if not destino:
                 continue
-            if not (ruta.parent / destino).resolve().exists():
-                rotos.setdefault(destino, set()).add(str(ruta.relative_to(RAIZ)))
+            objetivo = (ruta.parent / destino).resolve()
+            if objetivo.is_dir():            # enlace a una carpeta: debe tener index.html
+                objetivo = objetivo / "index.html"
+            if not objetivo.exists():
+                rotos.setdefault(destino, set()).add(str(ruta.relative_to(SALIDA)))
     for destino, paginas in sorted(rotos.items()):
         ejemplo = sorted(paginas)[0]
         r.append(("ERROR", f"enlace roto «{destino}» en {len(paginas)} página(s), p. ej. {ejemplo}"))
@@ -271,8 +347,12 @@ def main() -> int:
     res = validar_datos() + validar_i18n()
     if "--datos" not in sys.argv:
         print("Validando enlaces de las páginas generadas...")
-        htmls = [p for p in RAIZ.rglob("*.html") if "node_modules" not in p.parts and "plantillas" not in p.parts]
+        if not SALIDA.is_dir():
+            print(f"  [ERROR] no existe la carpeta {SALIDA.name}/. Ejecuta primero: python generar_sitio.py")
+            return 1
+        htmls = [p for p in SALIDA.rglob("*.html")]
         res += validar_enlaces(htmls)
+        res += validar_csp(htmls)
     return 1 if imprimir(res) else 0
 
 

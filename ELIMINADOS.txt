@@ -1,0 +1,4 @@
+Si tras ejecutar generar_sitio.py quedan en la raiz del proyecto carpetas/archivos de paginas antiguas
+(index.html, en/, Anime/, Manga/, Personajes/, Ciencia/, Calificaciones/, Timeline/, sitemap.xml, robots.txt)
+borralos: el sitio ahora vive solo dentro de Dr_STONE_FanWEB/. El script intenta limpiarlos solo.
+IMPORTANTE: NO borrar Data/ ni assets/.

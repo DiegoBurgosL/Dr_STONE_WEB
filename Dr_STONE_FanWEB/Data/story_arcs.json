@@ -1,0 +1,583 @@
+{
+  "info_general": {
+    "titulo": "Dr. STONE",
+    "autor_historia": "Riichiro Inagaki",
+    "autor_arte": "Boichi",
+    "editorial": "Shueisha",
+    "revista": "Weekly Shōnen Jump",
+    "fecha_inicio_publicacion": "2017-03-06",
+    "fecha_fin_publicacion": "2022-03-07",
+    "capitulos_totales": 232,
+    "volumenes_totales": 26,
+    "estado": "finalizado"
+  },
+  "arcos_argumentales": [
+    {
+      "id": "Stone-Formula-Arc",
+      "orden": 1,
+      "nombre_ingles": "Stone Formula Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 1,
+      "capitulo_fin": 4,
+      "volumenes": [
+        1
+      ],
+      "sinopsis": "Senku despierta de la petrificación y comienza a reconstruir la ciencia desde cero junto a Taiju.",
+      "eventos_clave": [
+        "Despertar de Senku",
+        "Despertar de Taiju",
+        "Fabricación del líquido despetrificador"
+      ],
+      "sinopsis_en": "Senku awakens from petrification and begins rebuilding science from scratch alongside Taiju.",
+      "eventos_clave_en": [
+        "Senku awakens",
+        "Taiju awakens",
+        "Creation of the revival fluid"
+      ]
+    },
+    {
+      "id": "Vs-Tsukasa Arc",
+      "orden": 2,
+      "nombre_ingles": "Vs. Tsukasa Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 5,
+      "capitulo_fin": 12,
+      "volumenes": [
+        1,
+        2
+      ],
+      "sinopsis": "Tsukasa se rebela contra Senku y comienza el conflicto entre ambos con una intensa persecución.",
+      "eventos_clave": [
+        "Despertar de Tsukasa",
+        "Despertar de Yuzuriha",
+        "Fabricación de la pólvora"
+      ],
+      "sinopsis_en": "Tsukasa turns against Senku, and the conflict between them begins with an intense chase.",
+      "eventos_clave_en": [
+        "Tsukasa awakens",
+        "Yuzuriha awakens",
+        "Making of gunpowder"
+      ]
+    },
+    {
+      "id": "Kingdom-of-Science-Arc",
+      "orden": 3,
+      "nombre_ingles": "Kingdom of Science Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 13,
+      "capitulo_fin": 33,
+      "volumenes": [
+        2,
+        3,
+        4
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Village-Games-Arc",
+      "orden": 4,
+      "nombre_ingles": "Village Games Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 34,
+      "capitulo_fin": 40,
+      "volumenes": [
+        4,
+        5
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Village-Origins-Arc",
+      "orden": 5,
+      "nombre_ingles": "Village Origins Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 41,
+      "capitulo_fin": 45,
+      "volumenes": [
+        5,
+        6
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Vs-Hyoga-Arc",
+      "orden": 6,
+      "nombre_ingles": "Vs. Hyoga Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 46,
+      "capitulo_fin": 50,
+      "volumenes": [
+        6
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Communications-Arc",
+      "orden": 7,
+      "nombre_ingles": "Communications Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 51,
+      "capitulo_fin": 82,
+      "volumenes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Age-of-Exploration-Arc",
+      "orden": 8,
+      "nombre_ingles": "Age of Exploration Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 83,
+      "capitulo_fin": 100,
+      "volumenes": [
+        10,
+        11,
+        12
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Treasure-Island-Arc",
+      "orden": 9,
+      "nombre_ingles": "Treasure Island Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 101,
+      "capitulo_fin": 138,
+      "volumenes": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "New-America-City-Arc",
+      "orden": 10,
+      "nombre_ingles": "New America City Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 139,
+      "capitulo_fin": 169,
+      "volumenes": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "South-America-Arc",
+      "orden": 11,
+      "nombre_ingles": "South America Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 170,
+      "capitulo_fin": 193,
+      "volumenes": [
+        20,
+        21,
+        22
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Suika-Arc",
+      "orden": 12,
+      "nombre_ingles": "Suika Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 194,
+      "capitulo_fin": 196,
+      "volumenes": [
+        22
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "New-Stone-World-Arc",
+      "orden": 13,
+      "nombre_ingles": "New Stone World Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 197,
+      "capitulo_fin": 200,
+      "volumenes": [
+        23
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Globetrotting-Arc",
+      "orden": 14,
+      "nombre_ingles": "Globetrotting Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 201,
+      "capitulo_fin": 212,
+      "volumenes": [
+        23,
+        24
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    },
+    {
+      "id": "Moon-Mission-Arc",
+      "orden": 15,
+      "nombre_ingles": "Moon Mission Arc",
+      "nombre_japones": "",
+      "nombre_romaji": "",
+      "capitulo_inicio": 213,
+      "capitulo_fin": 232,
+      "volumenes": [
+        24,
+        25,
+        26
+      ],
+      "sinopsis": "",
+      "eventos_clave": [
+        ""
+      ]
+    }
+  ],
+  "volumenes": [
+    {
+      "numero": 1,
+      "titulo_japones": "STONE WORLD",
+      "titulo_romaji": "Sutōn Wārudo",
+      "titulo_ingles": "Stone World",
+      "fecha_publicacion_jp": "2017-07-04",
+      "capitulo_inicio": 1,
+      "capitulo_fin": 7,
+      "numero_capitulos": 7,
+      "portada": "assets/img/manga/vol01.webp"
+    },
+    {
+      "numero": 2,
+      "titulo_japones": "石の世界の二つの国",
+      "titulo_romaji": "Rishi no Sekai no Futatsu no Kuni",
+      "titulo_ingles": "Two Kingdoms of the Stone World",
+      "fecha_publicacion_jp": "2017-09-04",
+      "capitulo_inicio": 8,
+      "capitulo_fin": 16,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol02.webp"
+    },
+    {
+      "numero": 3,
+      "titulo_japones": "２００万年の在処",
+      "titulo_romaji": "Nihyakuman-nen no Arika",
+      "titulo_ingles": "Where Two Million Years Have Gone",
+      "fecha_publicacion_jp": "2017-12-04",
+      "capitulo_inicio": 17,
+      "capitulo_fin": 25,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol03.webp"
+    },
+    {
+      "numero": 4,
+      "titulo_japones": "SENKU'Sセンクウズ LABラボ",
+      "titulo_romaji": "Senkūzu Rabo",
+      "titulo_ingles": "Senku's Lab",
+      "fecha_publicacion_jp": "2018-02-02",
+      "capitulo_inicio": 26,
+      "capitulo_fin": 34,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol04.webp"
+    },
+    {
+      "numero": 5,
+      "titulo_japones": "幾千年物語",
+      "titulo_romaji": "Ikusen-nen Monogatari",
+      "titulo_ingles": "Tale for the Ages",
+      "fecha_publicacion_jp": "2018-04-04",
+      "capitulo_inicio": 35,
+      "capitulo_fin": 43,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol05.webp"
+    },
+    {
+      "numero": 6,
+      "titulo_japones": "ストーンウォーズ",
+      "titulo_romaji": "Sutōn Wōzu",
+      "titulo_ingles": "Stone Wars",
+      "fecha_publicacion_jp": "2018-07-04",
+      "capitulo_inicio": 44,
+      "capitulo_fin": 52,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol06.webp"
+    },
+    {
+      "numero": 7,
+      "titulo_japones": "声は無限の彼方へ",
+      "titulo_romaji": "Koe wa Mugen no Kanata e",
+      "titulo_ingles": "Voices From Here To Eternity",
+      "fecha_publicacion_jp": "2018-09-04",
+      "capitulo_inicio": 53,
+      "capitulo_fin": 61,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol07.webp"
+    },
+    {
+      "numero": 8,
+      "titulo_japones": "ホットライン",
+      "titulo_romaji": "Hotto Rain",
+      "titulo_ingles": "Hotline",
+      "fecha_publicacion_jp": "2018-12-04",
+      "capitulo_inicio": 62,
+      "capitulo_fin": 70,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol08.webp"
+    },
+    {
+      "numero": 9,
+      "titulo_japones": "ファイナル バトル",
+      "titulo_romaji": "Fainaru Batoru",
+      "titulo_ingles": "Final Battle",
+      "fecha_publicacion_jp": "2019-02-04",
+      "capitulo_inicio": 71,
+      "capitulo_fin": 79,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol09.webp"
+    },
+    {
+      "numero": 10,
+      "titulo_japones": "ヒトの翼",
+      "titulo_romaji": "Hito no Tsubasa",
+      "titulo_ingles": "Wings of Humanity",
+      "fecha_publicacion_jp": "2019-04-04",
+      "capitulo_inicio": 80,
+      "capitulo_fin": 88,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol10.webp"
+    },
+    {
+      "numero": 11,
+      "titulo_japones": "ファーストコンタクト",
+      "titulo_romaji": "Fāsuto Kontakuto",
+      "titulo_ingles": "First Contact",
+      "fecha_publicacion_jp": "2019-07-04",
+      "capitulo_inicio": 89,
+      "capitulo_fin": 97,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol11.webp"
+    },
+    {
+      "numero": 12,
+      "titulo_japones": "石化の秘密",
+      "titulo_romaji": "Sekka no Himitsu",
+      "titulo_ingles": "The Secret of Petrification",
+      "fecha_publicacion_jp": "2019-09-04",
+      "capitulo_inicio": 98,
+      "capitulo_fin": 106,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol12.webp"
+    },
+    {
+      "numero": 13,
+      "titulo_japones": "サイエンスウォーズ",
+      "titulo_romaji": "Saiensu Wōzu",
+      "titulo_ingles": "Science Wars",
+      "fecha_publicacion_jp": "2019-11-01",
+      "capitulo_inicio": 107,
+      "capitulo_fin": 115,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol13.webp"
+    },
+    {
+      "numero": 14,
+      "titulo_japones": "石化光線の素顔",
+      "titulo_romaji": "Medūsa no Sugao",
+      "titulo_ingles": "Medusa's True Face",
+      "fecha_publicacion_jp": "2020-02-04",
+      "capitulo_inicio": 116,
+      "capitulo_fin": 124,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol14.webp"
+    },
+    {
+      "numero": 15,
+      "titulo_japones": "最強の武器は",
+      "titulo_romaji": "Saikyō no Buki wa",
+      "titulo_ingles": "The Strongest Weapon is...",
+      "fecha_publicacion_jp": "2020-04-03",
+      "capitulo_inicio": 125,
+      "capitulo_fin": 133,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol15.webp"
+    },
+    {
+      "numero": 16,
+      "titulo_japones": "メデューサ バーサス サイエンス",
+      "titulo_romaji": "Medyūsa Bāsasu Saiensu",
+      "titulo_ingles": "Medusa vs. Science",
+      "fecha_publicacion_jp": "2020-06-03",
+      "capitulo_inicio": 134,
+      "capitulo_fin": 142,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol16.webp"
+    },
+    {
+      "numero": 17,
+      "titulo_japones": "地球の開拓者たち",
+      "titulo_romaji": "Chikyū no Kaitaku-sha-tachi",
+      "titulo_ingles": "Pioneers of Earth",
+      "fecha_publicacion_jp": "2020-09-04",
+      "capitulo_inicio": 143,
+      "capitulo_fin": 151,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol17.webp"
+    },
+    {
+      "numero": 18,
+      "titulo_japones": "サイエンス イズ エレガント",
+      "titulo_romaji": "Saiensu Izu Ereganto",
+      "titulo_ingles": "Science is Elegant",
+      "fecha_publicacion_jp": "2020-11-04",
+      "capitulo_inicio": 152,
+      "capitulo_fin": 160,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol18.webp"
+    },
+    {
+      "numero": 19,
+      "titulo_japones": "100万人のコーンシティ",
+      "titulo_romaji": "100 Man-nin no Kōnshiti",
+      "titulo_ingles": "Corn City: Population One Million",
+      "fecha_publicacion_jp": "2021-01-04",
+      "capitulo_inicio": 161,
+      "capitulo_fin": 169,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol19.webp"
+    },
+    {
+      "numero": 20,
+      "titulo_japones": "メドゥーサ メカニズム",
+      "titulo_romaji": "Medoūsa Mekanizumu",
+      "titulo_ingles": "Medusa Mechanism",
+      "fecha_publicacion_jp": "2021-04-04",
+      "capitulo_inicio": 170,
+      "capitulo_fin": 178,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol20.webp"
+    },
+    {
+      "numero": 21,
+      "titulo_japones": "ストーン サンクチュアリー",
+      "titulo_romaji": "Sutōn Sankuchuarī",
+      "titulo_ingles": "Stone Sanctuary",
+      "fecha_publicacion_jp": "2021-06-04",
+      "capitulo_inicio": 179,
+      "capitulo_fin": 187,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol21.webp"
+    },
+    {
+      "numero": 22,
+      "titulo_japones": "アワー ストーン ワールド",
+      "titulo_romaji": "Awā Sutōn Wārudo",
+      "titulo_ingles": "Our Stone World",
+      "fecha_publicacion_jp": "2021-08-04",
+      "capitulo_inicio": 188,
+      "capitulo_fin": 196,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol22.webp"
+    },
+    {
+      "numero": 23,
+      "titulo_japones": "フューチャー エンジン",
+      "titulo_romaji": "Fyūchā Enjin",
+      "titulo_ingles": "Future Engine",
+      "fecha_publicacion_jp": "2021-11-04",
+      "capitulo_inicio": 197,
+      "capitulo_fin": 205,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol23.webp"
+    },
+    {
+      "numero": 24,
+      "titulo_japones": "ストーン トゥ スペース",
+      "titulo_romaji": "Sutōn tu Supēsu",
+      "titulo_ingles": "Stone to Space",
+      "fecha_publicacion_jp": "2022-01-01",
+      "capitulo_inicio": 206,
+      "capitulo_fin": 214,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol24.webp"
+    },
+    {
+      "numero": 25,
+      "titulo_japones": "0",
+      "titulo_romaji": "Zero",
+      "titulo_ingles": "0",
+      "fecha_publicacion_jp": "2022-03-04",
+      "capitulo_inicio": 215,
+      "capitulo_fin": 223,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol25.webp"
+    },
+    {
+      "numero": 26,
+      "titulo_japones": "未来を唆るもの",
+      "titulo_romaji": "Mirai o sosoru mono",
+      "titulo_ingles": "A Future To Get Excited About",
+      "fecha_publicacion_jp": "2022-07-04",
+      "capitulo_inicio": 224,
+      "capitulo_fin": 232,
+      "numero_capitulos": 9,
+      "portada": "assets/img/manga/vol26.webp"
+    }
+  ]
+}

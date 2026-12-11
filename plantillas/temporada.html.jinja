@@ -2,13 +2,13 @@
 {% block main %}
     <section class="seccion seccion-inicio">
       <div class="contenedor">
-        <p class="hero-eyebrow"><a href="home_seasons.html">{{ t.temporada.volver }}</a></p>
+        <p class="hero-eyebrow"><a href="{{ url(paginas.anime) }}">{{ t.temporada.volver }}</a></p>
         <h1 class="titulo-pagina">{{ titulo_h1 }}</h1>
         <p class="seccion-subtitulo">{{ meta_texto }}</p>
 
         <div class="grilla-episodios">
           {% for ep in episodios %}
-          <a class="tarjeta-episodio" href="episodios/{{ ep.id }}.html">
+          <a class="tarjeta-episodio" href="{{ url(ep.pagina) }}">
             <div class="miniatura-episodio">
               <span class="placeholder-num" aria-hidden="true">{{ "%02d"|format(ep.numero_episodio) }}</span>
               {% if ep.imagen_existe %}<img src="{{ ep.imagen | src(raiz) }}" width="{{ ep.imagen_ancho }}" height="{{ ep.imagen_alto }}" alt="" loading="lazy" decoding="async">{% endif %}

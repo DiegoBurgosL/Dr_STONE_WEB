@@ -1,0 +1,36 @@
+{
+  "categorias": [
+    "quimica",
+    "fisica",
+    "biologia",
+    "medicina",
+    "astronomia",
+    "ingenieria",
+    "materiales"
+  ],
+  "inventos": [
+    {
+      "id": "inv-polvora",
+      "nombre": "Pólvora",
+      "categoria": "quimica",
+      "personajes_creadores": ["senku-ishigami"],
+      "primera_aparicion": {
+        "anime_episodio_id": "ep-01-03",
+        "manga_capitulo": 7
+      },
+      "descripcion_ficcion": "Senku fabrica pólvora usando salitre, azufre y carbón para crear explosivos rudimentarios y señales.",
+      "base_cientifica_real": {
+        "explicacion": "La pólvora negra es una mezcla real de nitrato de potasio (75%), carbón (15%) y azufre (10%). Es uno de los primeros explosivos usados por la humanidad, inventado en China hace más de 1000 años.",
+        "materiales_reales": [
+          "Nitrato de potasio (salitre)",
+          "Carbón vegetal",
+          "Azufre"
+        ],
+        "precision_cientifica": "alta",
+        "fuentes_recomendadas": ["Química general - combustión y oxidantes"]
+      },
+      "dificultad_replicar": "media-alta (requiere manejo seguro de explosivos)",
+      "advertencia_seguridad": "No intentar replicar sin supervisión experta; es peligroso y en muchos países es ilegal sin permisos."
+    }
+  ]
+}

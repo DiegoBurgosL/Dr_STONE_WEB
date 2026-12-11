@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diegoburgosl.github.io/Dr_STONE_WEB/sitemap.xml

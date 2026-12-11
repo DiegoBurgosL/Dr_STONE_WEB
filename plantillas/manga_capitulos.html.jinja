@@ -2,7 +2,7 @@
 {% block main %}
     <section class="seccion seccion-inicio">
       <div class="contenedor">
-        <p class="hero-eyebrow"><a href="home_manga.html">{{ t.manga.volver }}</a></p>
+        <p class="hero-eyebrow"><a href="{{ url(paginas.manga) }}">{{ t.manga.volver }}</a></p>
         <h1 class="titulo-pagina">{{ t.manga.capitulos.h1 }}</h1>
         <p class="seccion-subtitulo" id="subtitulo-capitulos">{{ t.manga.capitulos.sub }}</p>
         <div class="controles-orden" id="controles-capitulos"></div>

@@ -8,7 +8,7 @@
 
         <div class="grilla-temporadas">
           {% for s in temporadas %}
-          <a class="tarjeta-temporada" href="{{ s.archivo }}">
+          <a class="tarjeta-temporada" href="{{ url(s.pagina) }}">
             {% if s.posters %}
             <div class="carrusel-posters">
               {% for p in s.posters %}

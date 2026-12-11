@@ -1,9 +1,35 @@
 #!/usr/bin/env python3
+"""
+generar_sitio.py — Genera el sitio COMPLETO (español e inglés) en una sola
+carpeta lista para publicar, a partir de plantillas/, i18n/ y Data/.
+
+    python generar_sitio.py              # genera y valida
+    python generar_sitio.py --sin-validar
+    python generar_sitio.py --csp        # fuerza la Content-Security-Policy en local
+
+Resultado (carpeta definida en configuracion.py → CARPETA_SALIDA):
+
+    Dr_STONE_FanWEB/
+        index.html                        →  /
+        Anime/index.html                  →  /Anime/
+        Anime/season1/index.html          →  /Anime/season1/
+        Anime/episodios/ep-01-01/index.html
+        Manga/index.html, Manga/arcos/ …  →  /Manga/, /Manga/arcos/ …
+        Personajes/ Ciencia/ Calificaciones/ Timeline/   ("Próximamente")
+        en/ …                             →  la misma estructura en inglés
+        assets/  Data/                    →  copia de tus carpetas del proyecto
+        sitemap.xml  robots.txt  .nojekyll
+
+"""
+
+# region 0. IMPORTACIONES
+import base64
 import copy
+import hashlib
 import json
 import os
 import re
-import shutil  # noqa: F401
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -15,15 +41,29 @@ try:
     from PIL import Image
 except ImportError:  # Pillow es opcional: sin él no se escriben width/height
     Image = None
+# endregion
 
 
 # region 1. CONFIGURACIÓN
+# ajustes personales viven en configuracion.py (SITE_URL, CONTACTO, CARPETA_SALIDA).
+try:
+    import configuracion as _cfg
+except ImportError:  # el archivo es opcional
+    _cfg = None
 
-SITE_URL = os.environ.get("SITE_URL", "")
+# URL pública sin barra final. La variable de entorno SITE_URL (GitHub Actions) tiene prioridad.
+SITE_URL = (os.environ.get("SITE_URL") or getattr(_cfg, "SITE_URL", "") or "").rstrip("/")
 
 # Correo o URL para que un titular de derechos pida retirar contenido.
-# Si queda vacío, esa línea no se muestra en el aviso legal.
-CONTACTO = "diyebu2002@gmail.com"
+CONTACTO = getattr(_cfg, "CONTACTO", "") or ""
+
+# Carpeta del proyecto donde se genera el sitio completo.
+CARPETA_SALIDA = getattr(_cfg, "CARPETA_SALIDA", "") or "Dr_STONE_FanWEB"
+
+# Content-Security-Policy: se incluye al generar para publicar (SITE_URL definida)
+# o al forzarla con --csp. En local queda desactivada para no romper la recarga
+# automática de Live Server, que inyecta su propio script en las páginas.
+CSP_ACTIVA = bool(SITE_URL) or "--csp" in sys.argv
 
 # Imagen por defecto al compartir el sitio en redes (Open Graph / Twitter), 1200×630.
 # Ruta relativa a la raíz del sitio o URL https. Se usa solo si SITE_URL está definida
@@ -33,31 +73,27 @@ OG_IMAGEN = "assets/img/og-default.jpg"
 IDIOMAS = ["es", "en"]     # para agregar uno: crea i18n/<codigo>.json y añádelo aquí
 IDIOMA_DEFECTO = "es"      # el que vive en la raíz del sitio
 
-# Secciones que aún no existen: se generan como "Próximamente".
-# Cuando construyas una de verdad, quítala de esta lista y crea su plantilla.
-
-CARPETA_HTML = "Dr_STONE_FanWEB"
-
-SECCIONES_PROXIMAMENTE = {
-    "personajes": "Personajes/home_personajes.html",
-    "ciencia": "Ciencia/home_ciencia.html",
-    "calificaciones": "Calificaciones/home_calificaciones.html",
-    "timeline": "Timeline/home_timeline.html",
-}
-
-# ============================================================================
-RAIZ = Path(__file__).parent
-MANIFIESTO = RAIZ / ".generado.txt"
-
+# Páginas del sitio. Se escriben SIEMPRE como "carpeta/index.html", relativas a la
+# raíz del idioma; el generador calcula todos los enlaces a partir de estas rutas.
 RUTA_INICIO = "index.html"
-RUTA_ANIME = "Anime/home_seasons.html"
-RUTA_MANGA = "Manga/home_manga.html"
-RUTAS_MANGA_SUB = {
-    "arcos": "Manga/arcos.html",
-    "capitulos": "Manga/capitulos.html",
-    "volumenes": "Manga/volumenes.html",
+RUTA_ANIME = "Anime/index.html"
+RUTA_MANGA = "Manga/index.html"
+RUTAS_MANGA_SUB = {k: f"Manga/{k}/index.html" for k in ("arcos", "capitulos", "volumenes")}
+
+# Secciones que aún no existen: se generan como "Próximamente".
+SECCIONES_PROXIMAMENTE = {
+    "personajes": "Personajes/index.html",
+    "ciencia": "Ciencia/index.html",
+    "calificaciones": "Calificaciones/index.html",
+    "timeline": "Timeline/index.html",
 }
 ORDEN_NAV = ["anime", "manga", "personajes", "ciencia", "calificaciones", "timeline"]
+
+RAIZ = Path(__file__).parent
+SALIDA = RAIZ / CARPETA_SALIDA
+MARCA_SALIDA = SALIDA / ".generado-por-generar_sitio"
+MANIFIESTO_ANTIGUO = RAIZ / ".generado.txt"   # de versiones anteriores del generador
+CARPETAS_PROPIAS = {"assets", "Data", "i18n", "plantillas", ".git", ".github", ".vscode"}
 
 ENV = Environment(
     loader=FileSystemLoader(RAIZ / "plantillas"),
@@ -65,16 +101,17 @@ ENV = Environment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
-
-
-ENV.filters["src"] = lambda ruta, raiz: ruta if es_url(ruta) else f"{raiz}{ruta}"
 # endregion
 
 
 # region 2. UTILIDADES
-
 def es_url(valor) -> bool:
     return bool(re.match(r"https?://", valor or ""))
+
+
+ENV.filters["src"] = lambda ruta, raiz: ruta if es_url(ruta) else f"{raiz}{ruta}"
+
+
 def cargar_json(ruta: Path):
     with open(ruta, encoding="utf-8") as f:
         return json.load(f)
@@ -93,15 +130,20 @@ def prefijo_temporada(n) -> str:
     return f"s{formato_numero(n)}"
 
 
-def archivo_temporada(n) -> str:
-    return f"season{formato_numero(n)}.html"
+# Rutas lógicas de cada tipo de página (relativas a la raíz del idioma)
+def pag_temporada(n) -> str:
+    return f"Anime/season{formato_numero(n)}/index.html"
+
+
+def pag_episodio(ep_id: str) -> str:
+    return f"Anime/episodios/{ep_id}/index.html"
 
 
 _cache_dim: dict[str, tuple[int, int] | None] = {}
 
 
 def dimensiones(ruta_rel: str):
-    """(ancho, alto) de una imagen del sitio, o None si no existe."""
+    """(ancho, alto) de una imagen del proyecto, o None si no existe."""
     if ruta_rel in _cache_dim:
         return _cache_dim[ruta_rel]
     ruta = RAIZ / ruta_rel
@@ -186,21 +228,71 @@ def texto_episodios(n: int, t: dict) -> str:
 def recortar(texto: str, largo: int = 158) -> str:
     texto = " ".join(texto.split())
     return texto if len(texto) <= largo else texto[: largo - 1].rstrip() + "…"
+
+
+def enlace_contacto(contacto: str) -> str:
+    """Convierte el contacto en un enlace: correo -> mailto:, URL -> tal cual."""
+    contacto = (contacto or "").strip()
+    if not contacto:
+        return ""
+    if es_url(contacto) or contacto.startswith("mailto:"):
+        return contacto
+    if "@" in contacto and " " not in contacto:
+        return f"mailto:{contacto}"
+    return ""
+
+
+def script_tema() -> str:
+    """Script que fija el tema antes del primer pintado (plantillas/_tema-inicial.js)."""
+    return (RAIZ / "plantillas" / "_tema-inicial.js").read_text(encoding="utf-8").strip()
+
+
+def construir_csp(script_inline: str) -> str:
+    """Política de contenido. Todo el sitio es propio, así que casi todo es 'self'.
+    El único script en línea (el del tema) se autoriza por su hash SHA-256:
+    cualquier otro script inyectado queda bloqueado."""
+    hash_script = base64.b64encode(hashlib.sha256(script_inline.encode("utf-8")).digest()).decode()
+    return "; ".join([
+        "default-src 'self'",
+        f"script-src 'self' 'sha256-{hash_script}'",
+        "style-src 'self'",
+        "img-src 'self' data: https:",   # https: por imágenes alojadas fuera (imagen/posters/portada)
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+    ])
+
+
+SCRIPT_TEMA = script_tema()
+CSP = construir_csp(SCRIPT_TEMA)
 # endregion
 
 
 # region 3. RUTAS Y RENDERIZADO
+PAGINAS_GENERADAS: list[tuple[str, str]] = []   # (idioma, ruta lógica) para el sitemap
+
 
 def ruta_salida(lang: str, ruta: str) -> Path:
-    base = RAIZ / CARPETA_HTML 
-    if lang != IDIOMA_DEFECTO: 
-        base = base / lang
+    base = SALIDA if lang == IDIOMA_DEFECTO else SALIDA / lang
     return base / ruta
 
 
+def url_relativa(desde_dir: Path, pagina: Path) -> str:
+    """URL relativa desde la carpeta de una página hasta otra página. Se enlaza
+    la CARPETA (sin «index.html»): ../Anime/  ·  ./  ·  ../../en/"""
+    destino = pagina.parent if pagina.name == "index.html" else pagina
+    rel = os.path.relpath(destino, desde_dir).replace("\\", "/")
+    return "./" if rel == "." else rel + "/"
+
+
 def url_publica(lang: str, ruta: str) -> str:
+    """URL absoluta (canonical, hreflang, sitemap). Sin «index.html»."""
+    if ruta.endswith("index.html"):
+        ruta = ruta[: -len("index.html")]
     prefijo = "" if lang == IDIOMA_DEFECTO else f"{lang}/"
-    return f"{SITE_URL}/{CARPETA_HTML}/{prefijo}{ruta}"
+    return f"{SITE_URL}/{prefijo}{ruta}"
 
 
 def url_enlace(enlaces: dict, clave: str, lang: str) -> str:
@@ -232,26 +324,26 @@ def og_imagen_url() -> str | None:
     return None
 
 
-GENERADOS: list[Path] = []
-
-
 def renderizar(lang, ruta, plantilla, textos, pagina, json_ld=None, **extra):
     t = textos[lang]
-    profundidad = ruta.count("/")
-    raiz = "../" * (profundidad + 1 + (0 if lang == IDIOMA_DEFECTO else 1))
-    inicio = "../" * profundidad
     destino = ruta_salida(lang, ruta)
+    dir_pagina = destino.parent
 
-    idiomas = []
-    for otro in IDIOMAS:
-        href = os.path.relpath(ruta_salida(otro, ruta), start=destino.parent).replace("\\", "/")
-        idiomas.append({
-            "codigo": otro,
-            "etiqueta": textos[otro]["_meta"]["etiqueta_corta"],
-            "nombre": t["idioma"]["cambiar_a"].format(idioma=textos[otro]["_meta"]["nombre_nativo"]),
-            "href": href,
-            "actual": otro == lang,
-        })
+    # Ruta hasta la raíz del sitio (donde viven assets/ y Data/): "", "../", "../../"…
+    a_raiz = os.path.relpath(SALIDA, dir_pagina).replace("\\", "/")
+    raiz = "" if a_raiz == "." else a_raiz + "/"
+
+    def url(ruta_logica: str) -> str:
+        """Enlace a otra página del MISMO idioma."""
+        return url_relativa(dir_pagina, ruta_salida(lang, ruta_logica))
+
+    idiomas = [{
+        "codigo": otro,
+        "etiqueta": textos[otro]["_meta"]["etiqueta_corta"],
+        "nombre": t["idioma"]["cambiar_a"].format(idioma=textos[otro]["_meta"]["nombre_nativo"]),
+        "href": url_relativa(dir_pagina, ruta_salida(otro, ruta)),
+        "actual": otro == lang,
+    } for otro in IDIOMAS]
 
     alternates, canonical = [], None
     if SITE_URL:
@@ -263,31 +355,31 @@ def renderizar(lang, ruta, plantilla, textos, pagina, json_ld=None, **extra):
     for clave in ORDEN_NAV:
         ruta_nav = RUTA_ANIME if clave == "anime" else RUTA_MANGA if clave == "manga" else SECCIONES_PROXIMAMENTE.get(clave)
         if ruta_nav:
-            nav.append({
-                "clave": clave,
-                "texto": t["nav"][clave],
-                "href": inicio + ruta_nav,
-                "actual": pagina.get("seccion") == clave,
-            })
+            nav.append({"clave": clave, "texto": t["nav"][clave], "href": url(ruta_nav),
+                        "actual": pagina.get("seccion") == clave})
 
     html = ENV.get_template(plantilla).render(
-        lang=lang, t=t, raiz=raiz, inicio=inicio, pagina=pagina, idiomas=idiomas, nav=nav,
-        canonical=canonical, alternates=alternates, contacto=CONTACTO, og_imagen=og_imagen_url(),
+        lang=lang, t=t, raiz=raiz, url=url, paginas={"inicio": RUTA_INICIO, "anime": RUTA_ANIME, "manga": RUTA_MANGA},
+        pagina=pagina, idiomas=idiomas, nav=nav, canonical=canonical, alternates=alternates,
+        contacto=CONTACTO, contacto_href=enlace_contacto(CONTACTO), og_imagen=og_imagen_url(),
+        script_tema=SCRIPT_TEMA, csp=CSP if CSP_ACTIVA else None,
         json_ld=json.dumps(json_ld, ensure_ascii=False).replace("</", "<\\/") if (json_ld and SITE_URL) else None,
         **extra,
     )
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(html, encoding="utf-8", newline="\n")
-    GENERADOS.append(destino)
+    PAGINAS_GENERADAS.append((lang, ruta))
+# endregion
 
 
-def limpiar_generado_previo():
-    """Borra solo lo que generó la ejecución anterior (lista en .generado.txt)
-    y las carpetas que queden vacías."""
-    if not MANIFIESTO.exists():
+# region 4. CARPETA DE SALIDA
+def limpiar_generado_antiguo():
+    """Migración: versiones anteriores del generador escribían páginas sueltas por el
+    proyecto y anotaban cada archivo en .generado.txt. Se borran solo esos archivos."""
+    if not MANIFIESTO_ANTIGUO.exists():
         return
     carpetas = set()
-    for linea in MANIFIESTO.read_text(encoding="utf-8").splitlines():
+    for linea in MANIFIESTO_ANTIGUO.read_text(encoding="utf-8").splitlines():
         ruta = RAIZ / linea.strip()
         if linea.strip() and ruta.is_file():
             ruta.unlink()
@@ -296,11 +388,53 @@ def limpiar_generado_previo():
         while carpeta != RAIZ and carpeta.is_dir() and not any(carpeta.iterdir()):
             carpeta.rmdir()
             carpeta = carpeta.parent
+    MANIFIESTO_ANTIGUO.unlink()
+    print("Migración: se eliminaron las páginas generadas por la versión anterior.")
+
+
+def preparar_salida():
+    """Vacía y recrea la carpeta de salida, con varias protecciones para no
+    borrar nunca archivos tuyos por error."""
+    if (not CARPETA_SALIDA or CARPETA_SALIDA in CARPETAS_PROPIAS or "/" in CARPETA_SALIDA
+            or "\\" in CARPETA_SALIDA or CARPETA_SALIDA.startswith(".")):
+        sys.exit(f"ERROR: CARPETA_SALIDA = «{CARPETA_SALIDA}» no es válida: usa un nombre de carpeta simple "
+                 f"que no sea ninguna de {sorted(CARPETAS_PROPIAS)}.")
+    limpiar_generado_antiguo()
+    if SALIDA.exists():
+        if MARCA_SALIDA.exists():
+            shutil.rmtree(SALIDA)           # solo si la creó este script
+        elif any(SALIDA.iterdir()):
+            sys.exit(f"ERROR: la carpeta «{CARPETA_SALIDA}» ya existe, tiene archivos y no fue creada por este script.\n"
+                     f"       Bórrala o renómbrala a mano y vuelve a ejecutar.")
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    MARCA_SALIDA.write_text("Carpeta generada por generar_sitio.py: se borra y recrea en cada ejecución.\n", encoding="utf-8")
+
+
+def copiar_recursos():
+    """El sitio publicado necesita sus assets/ y Data/ dentro de la carpeta de salida."""
+    for nombre in ("assets", "Data"):
+        origen = RAIZ / nombre
+        if origen.is_dir():
+            shutil.copytree(origen, SALIDA / nombre)
+
+
+def escribir_extras():
+    """.nojekyll (GitHub Pages) y, con SITE_URL, sitemap.xml y robots.txt."""
+    (SALIDA / ".nojekyll").touch()
+    if not SITE_URL:
+        return
+    urls = sorted({url_publica(lang, ruta) for lang, ruta in PAGINAS_GENERADAS})
+    hoy = date.today().isoformat()
+    cuerpo = "\n".join(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>" for u in urls)
+    (SALIDA / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{cuerpo}\n</urlset>\n',
+        encoding="utf-8", newline="\n")
+    (SALIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+                                       encoding="utf-8", newline="\n")
 # endregion
 
 
-# region 4. CONSTRUCCION
-
+# region 5. CONSTRUCCIÓN DE PÁGINAS
 def preparar_episodio(e: dict, lang: str, t: dict) -> dict:
     ep = dict(e)
     if lang == "es":
@@ -322,6 +456,7 @@ def preparar_episodio(e: dict, lang: str, t: dict) -> dict:
         ep["sinopsis_texto"], ep["sinopsis_lang"] = None, lang
 
     ep["fecha_texto"] = fecha_larga(e.get("fecha_emision"), t)
+    ep["pagina"] = pag_episodio(e["id"])
 
     ruta_img = (e.get("imagen") or "").strip()
     if es_url(ruta_img):                       # imagen alojada fuera del sitio
@@ -386,7 +521,7 @@ def generar_todo():
                 "nombre": temp.get("nombre"),
                 "sinopsis": temp.get("sinopsis_en") if sin_en else temp.get("sinopsis"),
                 "sinopsis_lang": "en" if sin_en else "es",
-                "archivo": archivo_temporada(temp["numero"]),
+                "pagina": pag_temporada(temp["numero"]),
                 "episodios_texto": texto_episodios(len(temp["episodios"]), t),
                 "fechas": rango_fechas(temp["episodios"], t),
                 "posters": posters_temporada(temp),
@@ -409,7 +544,7 @@ def generar_todo():
             sin_en = lang == "en" and temp.get("sinopsis_en")
             descripcion = recortar((temp.get("sinopsis_en") if sin_en else temp.get("sinopsis")) or titulo_h1)
 
-            renderizar(lang, f"Anime/{archivo_temporada(temp['numero'])}", "temporada.html.jinja", textos,
+            renderizar(lang, pag_temporada(temp["numero"]), "temporada.html.jinja", textos,
                        {"titulo": f"{titulo_h1} — {t['sitio']['nombre']}", "descripcion": descripcion, "seccion": "anime"},
                        titulo_h1=titulo_h1, meta_texto=" · ".join(partes), episodios=eps)
 
@@ -421,7 +556,6 @@ def generar_todo():
             siguiente = preparados[orden[i + 1][1]["id"]] if i < len(orden) - 1 else None
             descripcion = recortar(ep["sinopsis_texto"]) if ep["sinopsis_texto"] else t["episodio"]["desc_base"].format(
                 titulo=ep["titulo_mostrar"], n=e["numero_episodio"], temporada=formato_numero(temp["numero"]))
-            ruta_ep = f"Anime/episodios/{e['id']}.html"
             ld = {
                 "@context": "https://schema.org", "@type": "TVEpisode",
                 "name": ep["titulo_mostrar"], "episodeNumber": e["numero_episodio"],
@@ -430,11 +564,11 @@ def generar_todo():
                 "partOfSeries": {"@type": "TVSeries", "name": "Dr. STONE"},
             }
             ld = {k: v for k, v in ld.items() if v is not None}
-            renderizar(lang, ruta_ep, "episodio.html.jinja", textos,
+            renderizar(lang, pag_episodio(e["id"]), "episodio.html.jinja", textos,
                        {"titulo": f"{e['numero_absoluto']}. {ep['titulo_mostrar']} — {t['sitio']['nombre']}",
                         "descripcion": descripcion, "seccion": "anime", "og_tipo": "video.episode"},
                        json_ld=ld, episodio=ep, anterior=anterior, siguiente=siguiente,
-                       temporada={"numero": formato_numero(temp["numero"]), "archivo": archivo_temporada(temp["numero"])})
+                       temporada={"numero": formato_numero(temp["numero"]), "pagina": pag_temporada(temp["numero"])})
 
         # ---------------- Manga ----------------
         n_arcos = len(arcos["arcos_argumentales"])
@@ -444,11 +578,11 @@ def generar_todo():
         anio_fin = info_manga["fecha_fin_publicacion"][:4]
         tm = t["manga"]
         tarjetas_manga = [
-            {"href": "arcos.html", "simbolo": tm["tarjetas"]["arcos"]["simbolo"], "nombre": tm["tarjetas"]["arcos"]["nombre"],
+            {"pagina": RUTAS_MANGA_SUB["arcos"], "simbolo": tm["tarjetas"]["arcos"]["simbolo"], "nombre": tm["tarjetas"]["arcos"]["nombre"],
              "desc": tm["tarjetas"]["arcos"]["desc"].format(n=n_arcos)},
-            {"href": "capitulos.html", "simbolo": tm["tarjetas"]["capitulos"]["simbolo"], "nombre": tm["tarjetas"]["capitulos"]["nombre"].format(n=n_caps),
-             "desc": tm["tarjetas"]["capitulos"]["desc"]},
-            {"href": "volumenes.html", "simbolo": tm["tarjetas"]["volumenes"]["simbolo"], "nombre": tm["tarjetas"]["volumenes"]["nombre"],
+            {"pagina": RUTAS_MANGA_SUB["capitulos"], "simbolo": tm["tarjetas"]["capitulos"]["simbolo"],
+             "nombre": tm["tarjetas"]["capitulos"]["nombre"].format(n=n_caps), "desc": tm["tarjetas"]["capitulos"]["desc"]},
+            {"pagina": RUTAS_MANGA_SUB["volumenes"], "simbolo": tm["tarjetas"]["volumenes"]["simbolo"], "nombre": tm["tarjetas"]["volumenes"]["nombre"],
              "desc": tm["tarjetas"]["volumenes"]["desc"].format(n=n_vols)},
         ]
         renderizar(lang, RUTA_MANGA, "manga_inicio.html.jinja", textos,
@@ -456,7 +590,7 @@ def generar_todo():
                    manga={"capitulos": n_caps, "volumenes": n_vols, "arcos": n_arcos, "anios": f"{anio_ini}–{anio_fin}"},
                    autores=tm["autores"].format(historia=info_manga["autor_historia"], arte=info_manga["autor_arte"],
                                                 editorial=info_manga["editorial"], revista=info_manga["revista"]),
-                   tarjetas=[{**c, "href": c["href"]} for c in tarjetas_manga])
+                   tarjetas=tarjetas_manga)
 
         i18n_manga = json.dumps({
             "lang": lang, "meses": t["_meta"]["meses"], "formato_fecha": t["_meta"]["formato_fecha"],
@@ -476,41 +610,17 @@ def generar_todo():
                        {"titulo": f"{sec['h1']} — {t['sitio']['nombre']}", "descripcion": sec["descripcion"], "seccion": clave},
                        h1=sec["h1"], simbolo=sec["simbolo"], texto=t["proximamente"]["texto"],
                        volver_href=None, volver_texto=None)
+# endregion
 
 
-def escribir_extras():
-    """sitemap.xml y robots.txt (solo con SITE_URL) y .nojekyll para GitHub Pages."""
-    (RAIZ / ".nojekyll").touch()
-    if not SITE_URL:
-        return
-    urls = []
-    for lang in IDIOMAS:
-        base_lang = (RAIZ / CARPETA_HTML) if lang == IDIOMA_DEFECTO else (RAIZ / CARPETA_HTML / lang)
-        for destino in GENERADOS:
-            try:
-                rel = destino.relative_to(base_lang)
-            except ValueError:
-                continue
-            if lang == IDIOMA_DEFECTO and rel.parts and rel.parts[0] in IDIOMAS and rel.parts[0] != IDIOMA_DEFECTO:
-                continue
-            urls.append(url_publica(lang, str(rel).replace("\\", "/")))
-    urls = sorted(set(urls))
-    hoy = date.today().isoformat()
-    cuerpo = "\n".join(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>" for u in urls)
-    (RAIZ / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{cuerpo}\n</urlset>\n',
-        encoding="utf-8", newline="\n")
-    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    GENERADOS.extend([RAIZ / "sitemap.xml", RAIZ / "robots.txt"])
-
-
+# region 6. PRINCIPAL
 def main() -> int:
-    limpiar_generado_previo()
+    preparar_salida()
     generar_todo()
+    copiar_recursos()
     escribir_extras()
-    MANIFIESTO.write_text("\n".join(sorted(str(p.relative_to(RAIZ)).replace("\\", "/") for p in GENERADOS)) + "\n",
-                          encoding="utf-8", newline="\n")
-    print(f"Listo: {len([p for p in GENERADOS if p.suffix == '.html'])} páginas HTML en {len(IDIOMAS)} idiomas.")
+    print(f"Listo: {len(PAGINAS_GENERADAS)} páginas en {len(IDIOMAS)} idiomas → {CARPETA_SALIDA}/"
+          f"{'  (con CSP)' if CSP_ACTIVA else ''}")
 
     import validar_sitio
     pendientes = validar_sitio.escribir_informe_imagenes()

@@ -16,7 +16,7 @@
         <h2 class="seccion-titulo seccion-titulo-espaciado">{{ t.manga.explora }}</h2>
         <div class="grilla-elementos">
           {% for c in tarjetas %}
-          <a class="tarjeta-elemento" href="{{ c.href }}">
+          <a class="tarjeta-elemento" href="{{ url(c.pagina) }}">
             <span class="simbolo" aria-hidden="true">{{ c.simbolo }}</span>
             <span class="nombre">{{ c.nombre }}</span>
             <span class="descripcion">{{ c.desc }}</span>

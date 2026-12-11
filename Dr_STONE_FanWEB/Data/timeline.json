@@ -1,0 +1,35 @@
+{
+  "categorias_eventos": [
+    "nacimiento",
+    "petrificacion",
+    "despertar",
+    "espacial",
+    "conflicto",
+    "descubrimiento_cientifico",
+    "fundacion",
+    "muerte",
+    "otro"
+  ],
+  "eventos": [
+    {
+      "id": "evt-nacimiento-senku",
+      "titulo": "Nacimiento de Senku Ishigami",
+      "categoria": "nacimiento",
+      "fecha": {
+        "anio": 2004,
+        "mes": 1,
+        "dia": 4,
+        "precision": "",
+        "nota": "Año aproximado, calculado en base a su edad al momento de la petrificación (2019)"
+      },
+      "descripcion": "Nace Senku Ishigami, hijo de Byakuya Ishigami, quien años después liderará la reconstrucción científica de la humanidad.",
+      "personajes_involucrados": ["senku-ishigami", "byakuya-ishigami"],
+      "fuente": {
+        "manga_capitulo": null,
+        "anime_episodio_id": null,
+        "es_calculado": true
+      },
+      "orden_cronologico": null
+    }
+  ]
+}

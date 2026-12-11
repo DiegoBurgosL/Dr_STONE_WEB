@@ -28,7 +28,10 @@
         <p class="legal-copy">{{ t.footer.legal_copy }}</p>
         {% for parrafo in t.footer.legal %}<p>{{ parrafo }}</p>
         {% endfor %}
-        {% if contacto %}<p>{{ t.footer.contacto.format(contacto=contacto) }}</p>{% endif %}
+        {% if contacto %}
+        {% set partes = t.footer.contacto.split("{contacto}") %}
+        <p>{{ partes[0] }}{% if contacto_href %}<a href="{{ contacto_href }}"{% if not contacto_href.startswith("mailto:") %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ contacto }}</a>{% else %}{{ contacto }}{% endif %}{{ partes[1] }}</p>
+        {% endif %}
       </section>
 
       <div class="footer-base">

@@ -1,0 +1,33 @@
+{
+  "ratings_temporadas": [
+    {
+      "temporada_id": "temporada-1",
+      "imdb_rating": 8.3,
+      "imdb_votos": null,
+      "imdb_url": "https://www.imdb.com/es/title/tt9679542/episodes/?season=1&ref_=ttep",
+      "ultima_actualizacion": "2026-08-24"
+    },
+    {
+      "temporada_id": "temporada-2",
+      "imdb_rating": 8.5,
+      "imdb_votos": 2100,
+      "imdb_url": "https://www.imdb.com/es/title/tt9679542/episodes/?season=2&ref_=ttep",
+      "ultima_actualizacion": "2026-08-24"
+    }
+  ],
+  "ratings_episodios": [
+    {
+      "episodio_id": "ep-01-01",
+      "imdb_rating": 8.2,
+      "imdb_votos": 2157,
+      "ultima_actualizacion": "2026-08-24"
+    },
+    {
+      "episodio_id": "ep-01-02",
+      "imdb_rating": 8.0,
+      "imdb_votos": 1676,
+      "ultima_actualizacion": "2026-08-24"
+    }
+  ],
+  "nota_legal": "Los datos de IMDb se muestran con fines informativos para fans, citando la fuente. No se realiza scraping automático sin verificar los términos de uso de IMDb; se recomienda actualizar manualmente o vía API oficial si está disponible."
+}
